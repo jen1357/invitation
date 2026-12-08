@@ -19,29 +19,28 @@
 
   <title>김준수 · 김대연 결혼식에 초대합니다</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 
   <script>document.documentElement.classList.add('js');</script>
 
   <style>
     :root {
-      /* 색 */
-      --paper: #fdfdfc;
-      --mist: #f5f4f2;
-      --ink: #262626;
-      --ink-soft: #4b4a48;
-      --gray: #8b8885;
-      --line: #e6e3df;
-      --camellia: #a3434a;        /* 2월에 피는 동백 */
-      --camellia-soft: #c4878b;
+      /* 색: 메인 사진(한강 다리의 밤)에서 가져왔어요 */
+      --paper: #fbfaf7;           /* 종이 */
+      --mist: #eef0f3;            /* 옅은 밤안개 */
+      --ink: #1d2530;             /* 글자: 남색이 도는 먹색 */
+      --ink-soft: #475062;
+      --gray: #7f8693;
+      --line: #e0e3e8;
+      --night: #16212e;           /* 밤하늘 */
+      --night-text: #f2efe9;
+      --night-line: rgba(242, 239, 233, .14);
+      --glow: #e0c48f;            /* 가로등 불빛 */
+      --rose: #9b2d38;            /* 장미 */
+      --rose-soft: #c47a83;
 
-      /* 글꼴 */
-      --serif: 'Noto Serif KR', 'Noto Serif CJK KR', 'Nanum Myeongjo', serif;
+      /* 글꼴: Pretendard 한 가지로, 굵기와 자간으로만 위계를 줍니다 */
       --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      --latin: 'Cormorant Garamond', 'Noto Serif KR', serif;
 
       /* 메인 사진에서 보여줄 중심 위치 (가로 세로).
          두 사람이 화면 밖으로 잘리면 첫 번째 값을 40%~60% 사이로 바꿔 보세요. */
@@ -54,10 +53,11 @@
 
     body {
       margin: 0;
-      background: #e9e7e4;
+      background: #e3e6eb;
       color: var(--ink);
-      font-family: var(--serif);
+      font-family: var(--sans);
       word-break: keep-all;
+      letter-spacing: -.005em;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
@@ -69,7 +69,7 @@
     [hidden] { display: none !important; }
 
     :focus-visible {
-      outline: 1.5px solid var(--camellia);
+      outline: 1.5px solid var(--rose);
       outline-offset: 3px;
     }
 
@@ -100,7 +100,7 @@
       height: 100svh;
       min-height: 540px;
       overflow: hidden;
-      background: #2a2826;
+      background: var(--night);
       color: #fff;
       text-align: center;
     }
@@ -118,8 +118,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to bottom, rgba(0, 0, 0, .52) 0%, rgba(0, 0, 0, .3) 18%, rgba(0, 0, 0, .08) 30%, rgba(0, 0, 0, 0) 40%),
-        linear-gradient(to top, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 14%);
+        linear-gradient(to bottom, rgba(10, 16, 26, .6) 0%, rgba(10, 16, 26, .34) 18%, rgba(10, 16, 26, .08) 30%, rgba(10, 16, 26, 0) 40%),
+        linear-gradient(to top, rgba(10, 16, 26, .45) 0%, rgba(10, 16, 26, 0) 16%);
     }
 
     /* 글씨는 사진 위쪽 밤하늘에 둡니다. 화면 높이에 맞춰 같은 자리에 놓이도록 %로 정했어요. */
@@ -132,39 +132,39 @@
     }
 
     .hero-top {
-      margin-bottom: 18px;
-      font-size: 14px;
-      font-weight: 300;
-      letter-spacing: .32em;
-      padding-left: .32em;
-      color: rgba(255, 255, 255, .8);
+      margin-bottom: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .42em;
+      padding-left: .42em;
+      color: var(--glow);
     }
 
     .hero-names {
-      font-size: clamp(22px, 6.4vw, 26px);
-      font-weight: 400;
-      letter-spacing: .16em;
-      padding-left: .16em;
+      font-size: clamp(23px, 6.6vw, 27px);
+      font-weight: 300;
+      letter-spacing: .2em;
+      padding-left: .2em;
       line-height: 1.3;
       text-shadow: 0 1px 14px rgba(0, 0, 0, .35);
     }
 
     .hero-sep {
       display: inline-block;
-      width: 18px;
+      width: 16px;
       height: 1px;
-      margin: 0 .5em 0 .34em;
+      margin: 0 .55em 0 .35em;
       vertical-align: middle;
-      background: rgba(255, 255, 255, .75);
+      background: var(--glow);
     }
 
     .hero-meta {
-      margin-top: 12px;
-      font-family: var(--sans);
+      margin-top: 14px;
       font-size: 13px;
-      line-height: 1.75;
-      letter-spacing: .04em;
-      color: rgba(255, 255, 255, .88);
+      font-weight: 400;
+      line-height: 1.8;
+      letter-spacing: .06em;
+      color: rgba(255, 255, 255, .86);
       text-shadow: 0 1px 10px rgba(0, 0, 0, .35);
     }
 
@@ -185,7 +185,7 @@
       top: 0;
       width: 1px;
       height: 12px;
-      background: #fff;
+      background: var(--glow);
       transform: translateY(-12px);
     }
 
@@ -223,12 +223,34 @@
 
     .sec--mist { background: var(--mist); }
 
+    /* 밤 섹션: 메인 사진의 밤하늘을 이어받습니다 */
+    .sec--night {
+      background: var(--night);
+      color: var(--night-text);
+    }
+
+    .sec--night .sec-title,
+    .sec--night .when-date,
+    .sec--night .cal-month { color: var(--night-text); }
+    .sec--night .when-time { color: rgba(242, 239, 233, .72); }
+    .sec--night .cal { border-color: var(--night-line); }
+    .sec--night .cal th { color: rgba(242, 239, 233, .5); }
+    .sec--night .cal td { color: rgba(242, 239, 233, .86); }
+    .sec--night .cal .sun { color: #e0939b; }
+    .sec--night .cal-day {
+      background: var(--glow);
+      color: var(--night);
+      box-shadow: 0 0 18px rgba(224, 196, 143, .35);
+    }
+    .sec--night .dday { color: rgba(242, 239, 233, .78); }
+    .sec--night .dday b { color: var(--glow); }
+
     .sec-title {
       margin-bottom: 44px;
-      font-size: 17px;
-      font-weight: 500;
-      letter-spacing: .14em;
-      padding-left: .14em;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .38em;
+      padding-left: .38em;
       color: var(--ink);
     }
 
@@ -244,7 +266,7 @@
     .greeting {
       font-size: 15px;
       font-weight: 400;
-      line-height: 2.25;
+      line-height: 2.1;
       color: var(--ink-soft);
     }
 
@@ -263,13 +285,12 @@
 
     .family-parents {
       text-align: right;
-      font-weight: 500;
-      letter-spacing: .04em;
+      font-weight: 400;
+      letter-spacing: .02em;
     }
 
     .family-rel {
       text-align: left;
-      font-family: var(--sans);
       font-size: 12.5px;
       color: var(--gray);
     }
@@ -277,25 +298,24 @@
     .family-child {
       text-align: left;
       font-weight: 600;
-      letter-spacing: .06em;
+      letter-spacing: .04em;
     }
 
     /* ───────── 결혼식 안내 ───────── */
     .when-date {
-      font-family: var(--latin);
-      font-size: 34px;
-      font-weight: 400;
+      font-size: 40px;
+      font-weight: 200;
       letter-spacing: .06em;
+      padding-left: .06em;
       line-height: 1;
-      font-variant-numeric: lining-nums;
       color: var(--ink);
     }
 
     .when-time {
-      margin-top: 12px;
-      font-family: var(--sans);
-      font-size: 14px;
-      letter-spacing: .04em;
+      margin-top: 14px;
+      font-size: 13px;
+      letter-spacing: .14em;
+      padding-left: .14em;
       color: var(--ink-soft);
     }
 
@@ -310,6 +330,15 @@
       border-collapse: collapse;
       font-family: var(--sans);
       font-variant-numeric: tabular-nums;
+    }
+
+    .cal-month {
+      padding-bottom: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .22em;
+      padding-left: .22em;
+      color: var(--ink);
     }
 
     .cal th,
@@ -332,7 +361,7 @@
       color: var(--ink-soft);
     }
 
-    .cal .sun { color: var(--camellia-soft); }
+    .cal .sun { color: var(--rose-soft); }
 
     .cal-day {
       display: inline-flex;
@@ -341,24 +370,22 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: var(--camellia);
+      background: var(--rose);
       color: #fff;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .dday {
       margin-top: 30px;
-      font-family: var(--sans);
-      font-size: 14px;
+      font-size: 13.5px;
+      letter-spacing: .02em;
       color: var(--ink-soft);
     }
 
-    .dday-heart,
     .dday b {
-      color: var(--camellia);
+      color: var(--rose);
+      font-weight: 600;
     }
-
-    .dday b { font-weight: 700; }
 
     /* ───────── 갤러리 ───────── */
     .sec--gallery {
@@ -368,21 +395,20 @@
 
     .slider {
       position: relative;
+      overflow: hidden;
       background: var(--mist);
+      touch-action: pan-y;          /* 세로 스크롤은 그대로, 가로 밀기는 직접 처리 */
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     .slider-track {
       display: flex;
       align-items: flex-start;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      will-change: transform;
     }
 
-    .slider-track::-webkit-scrollbar { display: none; }
+    .slider-track.is-animating { transition: transform .38s cubic-bezier(.22, .61, .36, 1); }
 
     .slide {
       position: relative;
@@ -393,8 +419,6 @@
       border-radius: 0;
       background: var(--mist);
       overflow: hidden;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
       cursor: zoom-in;
     }
 
@@ -448,12 +472,11 @@
       position: absolute;
       right: 12px;
       bottom: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, .32);
+      padding: 4px 9px;
+      background: rgba(11, 17, 26, .45);
       color: #fff;
-      font: 500 11.5px/1.4 var(--sans);
-      letter-spacing: .08em;
+      font: 500 11px/1.4 var(--sans);
+      letter-spacing: .14em;
       font-variant-numeric: tabular-nums;
       pointer-events: none;
     }
@@ -495,7 +518,7 @@
       right: 0;
       bottom: 0;
       height: 2px;
-      background: var(--camellia);
+      background: var(--rose);
     }
 
     .thumb img {
@@ -519,7 +542,7 @@
       margin: 0;
       padding: 0;
       border: 0;
-      background: #0d0d0d;
+      background: #0b111a;
       color: #fff;
       overflow: hidden;
       font-family: var(--sans);
@@ -644,9 +667,9 @@
 
     /* ───────── 오시는 길 ───────── */
     .venue {
-      font-size: 18px;
-      font-weight: 500;
-      letter-spacing: .06em;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .04em;
     }
 
     .addr {
@@ -664,7 +687,7 @@
     .map-canvas {
       width: 100%;
       height: 260px;
-      background: #ebe9e5;
+      background: #e6e9ee;
     }
 
     .map-fallback {
@@ -687,14 +710,14 @@
       justify-content: center;
       gap: 10px;
       height: 180px;
-      background: #ebe9e5;
+      background: #e6e9ee;
       font: 13px/1.6 var(--sans);
     }
 
     .map-empty svg {
       width: 26px;
       height: 26px;
-      color: var(--camellia);
+      color: var(--rose);
     }
 
     /* 지도 위 장소 표시 */
@@ -704,7 +727,7 @@
       height: 22px;
       border: 3px solid #fff;
       border-radius: 50%;
-      background: var(--camellia);
+      background: var(--rose);
       box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
     }
 
@@ -714,7 +737,7 @@
       left: 50%;
       transform: translateX(-50%);
       padding: 5px 9px;
-      border-radius: 3px;
+      border-radius: 0;
       background: #fff;
       box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
       font: 600 12px/1.2 var(--sans);
@@ -742,7 +765,7 @@
       justify-content: center;
       height: 46px;
       border: 1px solid var(--line);
-      border-radius: 3px;
+      border-radius: 0;
       background: var(--paper);
       font-family: var(--sans);
       font-size: 13.5px;
@@ -798,7 +821,7 @@
     .shuttle-times span {
       padding: 2px 9px;
       border: 1px solid var(--line);
-      border-radius: 3px;
+      border-radius: 0;
       background: var(--paper);
       font-size: 13px;
       font-weight: 500;
@@ -836,7 +859,7 @@
 
     .acc {
       border: 1px solid var(--line);
-      border-radius: 3px;
+      border-radius: 0;
       background: var(--paper);
     }
 
@@ -883,7 +906,7 @@
       padding: 15px 0;
     }
 
-    .acc-row + .acc-row { border-top: 1px solid #efedea; }
+    .acc-row + .acc-row { border-top: 1px solid #eceef2; }
 
     .acc-who {
       display: block;
@@ -904,7 +927,7 @@
       flex: none;
       padding: 9px 16px;
       border: 1px solid var(--line);
-      border-radius: 3px;
+      border-radius: 0;
       background: var(--paper);
       font-size: 13px;
       color: var(--ink);
@@ -915,26 +938,26 @@
 
     /* ───────── 마무리 ───────── */
     .closing {
-      padding: 64px 32px calc(72px + env(safe-area-inset-bottom));
+      padding: 72px 32px calc(80px + env(safe-area-inset-bottom));
       text-align: center;
-      border-top: 1px solid var(--line);
+      background: var(--night);
     }
 
     .closing-date {
-      font-family: var(--latin);
-      font-style: italic;
-      font-size: 17px;
-      letter-spacing: .08em;
-      font-variant-numeric: lining-nums;
-      color: var(--gray);
+      font-size: 26px;
+      font-weight: 200;
+      letter-spacing: .1em;
+      padding-left: .1em;
+      color: var(--glow);
     }
 
     .closing-names {
-      margin-top: 8px;
-      font-size: 14px;
-      letter-spacing: .2em;
-      padding-left: .2em;
-      color: var(--ink-soft);
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .4em;
+      padding-left: .4em;
+      color: rgba(242, 239, 233, .78);
     }
 
     /* 알림 */
@@ -946,8 +969,8 @@
       width: max-content;
       max-width: calc(100% - 48px);
       padding: 12px 20px;
-      border-radius: 3px;
-      background: rgba(38, 38, 38, .92);
+      border-radius: 0;
+      background: rgba(22, 33, 46, .95);
       color: #fff;
       font: 500 13px/1.5 var(--sans);
       text-align: center;
@@ -1022,13 +1045,14 @@
     </section>
 
     <!-- 결혼식 안내 -->
-    <section class="sec sec--mist" aria-labelledby="when-title">
+    <section class="sec sec--night" aria-labelledby="when-title">
       <h2 class="sec-title" id="when-title">결혼식 안내</h2>
 
       <p class="when-date">2027. 2. 27</p>
       <p class="when-time">토요일 오후 1시</p>
 
-      <table class="cal" aria-label="2027년 2월 달력">
+      <table class="cal">
+        <caption class="cal-month">2027년 2월</caption>
         <thead>
           <tr>
             <th scope="col" class="sun">일</th>
@@ -1066,7 +1090,7 @@
       </table>
 
       <p class="dday" id="dday">
-        준수 <span class="dday-heart">♥</span> 대연의 결혼식이 <b id="dday-count">0</b>일 남았습니다.
+        준수와 대연의 결혼식이 <b id="dday-count">0</b>일 남았습니다.
       </p>
     </section>
 
@@ -1340,8 +1364,8 @@
     const slides = [];
     const thumbs = [];
     let slideIndex = 0;
-    let slideFrame = 0;
     let galleryReady = false;
+    let suppressClick = false;
 
     // 사진을 찾으면 그 파일 이름을 기억해 두고 다른 곳에서도 씁니다.
     function rememberFound(photo, img) {
@@ -1364,7 +1388,10 @@
       img.draggable = false;
 
       slide.append(img);
-      slide.addEventListener('click', () => openViewer(index));
+      slide.addEventListener('click', event => {
+        if (suppressClick) { event.preventDefault(); return; }
+        openViewer(index);
+      });
       sliderTrack.append(slide);
       slides.push(slide);
 
@@ -1431,6 +1458,12 @@
       });
     }
 
+    // 갤러리 위치는 '사진 한 장 = 100%'로 잡아서, 화면 폭이 소수점인 폰에서도 이전 사진이 비치지 않습니다.
+    function placeTrack(offset, animate) {
+      sliderTrack.classList.toggle('is-animating', !!animate);
+      sliderTrack.style.transform = `translate3d(${-slideIndex * 100}%, 0, 0) translate3d(${offset}px, 0, 0)`;
+    }
+
     function setSlide(index) {
       slideIndex = index;
       sliderCount.textContent = `${index + 1} / ${photos.length}`;
@@ -1453,28 +1486,74 @@
     function slideTo(index) {
       const target = (index + photos.length) % photos.length;
       const jump = Math.abs(target - slideIndex) > 1;
-      sliderTrack.scrollTo({
-        left: target * sliderTrack.clientWidth,
-        behavior: jump || reduceMotion ? 'auto' : 'smooth'
-      });
+      setSlide(target);
+      placeTrack(0, !jump && !reduceMotion);
     }
 
-    sliderTrack.addEventListener('scroll', () => {
-      cancelAnimationFrame(slideFrame);
-      slideFrame = requestAnimationFrame(() => {
-        const width = sliderTrack.clientWidth;
-        if (!width) return;
-        const index = Math.round(sliderTrack.scrollLeft / width);
-        if (index !== slideIndex && index >= 0 && index < photos.length) {
-          setSlide(index);
+    // 손가락으로 옆으로 밀기
+    let sliderDrag = null;
+
+    sliderTrack.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      sliderDrag = {
+        id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0,
+        lastX: event.clientX, lastT: event.timeStamp, vx: 0, mode: null
+      };
+    });
+
+    sliderTrack.addEventListener('pointermove', event => {
+      const d = sliderDrag;
+      if (!d || event.pointerId !== d.id) return;
+      const dx = event.clientX - d.x;
+      const dy = event.clientY - d.y;
+
+      if (!d.mode) {
+        if (Math.hypot(dx, dy) < 8) return;
+        d.mode = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v';
+        if (d.mode === 'h') {
+          try { sliderTrack.setPointerCapture(event.pointerId); } catch (error) {}
         }
-      });
-    }, { passive: true });
+      }
+      if (d.mode !== 'h') return;
+
+      const dt = event.timeStamp - d.lastT;
+      if (dt > 0) d.vx = (event.clientX - d.lastX) / dt;
+      d.lastX = event.clientX;
+      d.lastT = event.timeStamp;
+      d.dx = dx;
+
+      const atEdge = (slideIndex === 0 && dx > 0) || (slideIndex === photos.length - 1 && dx < 0);
+      placeTrack(atEdge ? dx * 0.3 : dx, false);
+    });
+
+    function endSliderDrag(event) {
+      const d = sliderDrag;
+      if (!d || event.pointerId !== d.id) return;
+      sliderDrag = null;
+      if (d.mode !== 'h') return;
+
+      // 밀고 난 뒤 손을 뗄 때 사진이 열리지 않게
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 400);
+
+      const width = sliderTrack.getBoundingClientRect().width;
+      let target = slideIndex;
+      if (event.type === 'pointerup') {
+        if ((d.dx < -width * 0.18 || d.vx < -0.45) && slideIndex < photos.length - 1) target = slideIndex + 1;
+        else if ((d.dx > width * 0.18 || d.vx > 0.45) && slideIndex > 0) target = slideIndex - 1;
+      }
+      if (target !== slideIndex) setSlide(target);
+      placeTrack(0, true);
+    }
+
+    sliderTrack.addEventListener('pointerup', endSliderDrag);
+    sliderTrack.addEventListener('pointercancel', endSliderDrag);
 
     $('slider-prev').addEventListener('click', () => slideTo(slideIndex - 1));
     $('slider-next').addEventListener('click', () => slideTo(slideIndex + 1));
 
     setSlide(0);
+    placeTrack(0, false);
 
     // 갤러리 근처까지 내려왔을 때 큰 사진을 불러옵니다.
     if ('IntersectionObserver' in window) {
@@ -1595,7 +1674,7 @@
 
     function moveTrack(offset, animate) {
       track.classList.toggle('is-animating', !!animate);
-      track.style.transform = `translate3d(${-current * viewW() + offset}px, 0, 0)`;
+      track.style.transform = `translate3d(${-current * 100}%, 0, 0) translate3d(${offset}px, 0, 0)`;
     }
 
     function setCurrent(index) {
@@ -1714,7 +1793,7 @@
         v.x = dx * 0.5;
         v.y = d;
         paint(v, false);
-        viewer.style.backgroundColor = `rgba(13, 13, 13, ${Math.max(0.2, 1 - d / 320)})`;
+        viewer.style.backgroundColor = `rgba(11, 17, 26, ${Math.max(0.2, 1 - d / 320)})`;
       }
     });
 
@@ -1872,8 +1951,8 @@
       cancelPull();
       resetZoom(views[current], false);
       unlockPage();
-      sliderTrack.scrollLeft = current * sliderTrack.clientWidth;
       setSlide(current);
+      placeTrack(0, false);
       slides[current].focus({ preventScroll: true });
     }
 
@@ -1904,7 +1983,6 @@
     });
 
     window.addEventListener('resize', () => {
-      sliderTrack.scrollLeft = slideIndex * sliderTrack.clientWidth;
       if (viewer.hasAttribute('open')) {
         moveTrack(0, false);
         settle(views[current], false);
@@ -2049,4 +2127,3 @@
   </script>
 </body>
 </html>
-
