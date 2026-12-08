@@ -526,7 +526,17 @@
     }
 
     .viewer:not([open]) { display: none; }
-    .viewer::backdrop { background: #0d0d0d; }
+    .viewer::backdrop { background: transparent; }
+
+    /* 크게 보기 화면에서는 휴대폰 기본 확대를 막고 직접 처리합니다 */
+    .viewer {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .viewer:focus,
+    .viewer:focus-visible { outline: none; }
 
     @media (prefers-reduced-motion: no-preference) {
       .viewer[open] { animation: fade .25s ease-out; }
@@ -538,31 +548,41 @@
       position: absolute;
       inset: 0;
       display: flex;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior: contain;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      will-change: transform;
     }
 
-    .viewer-track::-webkit-scrollbar { display: none; }
+    .viewer-track.is-animating { transition: transform .32s cubic-bezier(.22, .61, .36, 1); }
 
     .viewer-slide {
       position: relative;
       flex: 0 0 100%;
       height: 100%;
-      padding: calc(64px + env(safe-area-inset-top)) 0 calc(84px + env(safe-area-inset-bottom));
-      scroll-snap-align: center;
-      scroll-snap-stop: always;
+      overflow: hidden;
     }
 
     .viewer-slide img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: contain;
-      user-select: none;
+      transform-origin: 50% 50%;
+      will-change: transform;
+      pointer-events: none;
       -webkit-user-drag: none;
+    }
+
+    .viewer-slide img.is-animating { transition: transform .28s cubic-bezier(.22, .61, .36, 1); }
+
+    .viewer-close,
+    .viewer-bar { transition: opacity .2s; }
+
+    .viewer.is-pulling .viewer-close,
+    .viewer.is-pulling .viewer-bar { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .viewer-track.is-animating,
+      .viewer-slide img.is-animating { transition-duration: .01s; }
     }
 
     .viewer-error {
@@ -605,8 +625,9 @@
       border: 0;
       border-radius: 50%;
       background: transparent;
-      color: rgba(255, 255, 255, .85);
+      color: rgba(255, 255, 255, .9);
       cursor: pointer;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
     }
 
     .viewer-btn svg { width: 22px; height: 22px; }
@@ -617,7 +638,8 @@
       letter-spacing: .12em;
       text-align: center;
       font-variant-numeric: tabular-nums;
-      color: rgba(255, 255, 255, .8);
+      color: rgba(255, 255, 255, .85);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
     }
 
     /* ───────── 오시는 길 ───────── */
@@ -1218,7 +1240,7 @@
   </main>
 
   <!-- 사진 크게 보기 -->
-  <dialog class="viewer" id="viewer" aria-label="사진 크게 보기">
+  <dialog class="viewer" id="viewer" aria-label="사진 크게 보기" autofocus>
     <div class="viewer-track" id="viewer-track"></div>
 
     <button class="viewer-btn viewer-close" id="viewer-close" type="button" aria-label="닫기">
@@ -1472,20 +1494,22 @@
     }
 
     // ───────── 사진 크게 보기 ─────────
+    // 손가락 두 개로 벌려 확대, 확대한 상태에서는 끌어서 이동,
+    // 두 번 톡톡 누르면 확대/원래대로, 원래 크기에서 옆으로 밀면 다음 사진, 아래로 내리면 닫기.
     const viewer = $('viewer');
     const track = $('viewer-track');
     const countText = $('viewer-count');
+    const MAX_ZOOM = 3;
 
     let current = 0;
     let savedScrollY = 0;
-    let frame = 0;
     let viewerInHistory = false;
 
     // 뒤로가기로 사진을 닫을 때 페이지가 맨 위로 튀지 않게 합니다.
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (history.state && history.state.viewer) history.replaceState(null, '');
 
-    photos.forEach(photo => {
+    const views = photos.map(photo => {
       const slide = document.createElement('div');
       slide.className = 'viewer-slide';
 
@@ -1500,17 +1524,78 @@
 
       slide.append(img, error);
       track.append(slide);
+      return { slide, img, s: 1, x: 0, y: 0 };
     });
 
-    const slideImages = track.querySelectorAll('img');
-
     function loadSlide(index) {
-      const img = slideImages[index];
-      if (!img || img.dataset.started) return;
-      img.dataset.started = '1';
-      loadWithFallback(img, photos[index].sources, () => {
-        img.parentElement.classList.add('is-error');
+      const v = views[index];
+      if (!v || v.img.dataset.started) return;
+      v.img.dataset.started = '1';
+      loadWithFallback(v.img, photos[index].sources, () => {
+        v.slide.classList.add('is-error');
       });
+    }
+
+    const viewW = () => viewer.clientWidth || window.innerWidth;
+    const viewH = () => viewer.clientHeight || window.innerHeight;
+
+    // 화면에 맞춰 보이는 사진 크기
+    function fitted(v) {
+      const w = v.img.naturalWidth;
+      const h = v.img.naturalHeight;
+      if (!w || !h) return { w: viewW(), h: viewH() };
+      const fit = Math.min(viewW() / w, viewH() / h);
+      return { w: w * fit, h: h * fit };
+    }
+
+    // 확대한 사진을 끌 수 있는 범위
+    function limits(v, scale) {
+      const size = fitted(v);
+      return {
+        x: Math.max(0, (size.w * scale - viewW()) / 2),
+        y: Math.max(0, (size.h * scale - viewH()) / 2)
+      };
+    }
+
+    function paint(v, animate) {
+      v.img.classList.toggle('is-animating', !!animate);
+      v.img.style.transform = `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.s})`;
+    }
+
+    // 범위를 벗어난 확대·이동을 제자리로 돌려놓습니다.
+    function settle(v, animate = true) {
+      v.s = Math.min(MAX_ZOOM, Math.max(1, v.s));
+      if (v.s < 1.01) {
+        v.s = 1; v.x = 0; v.y = 0;
+      } else {
+        const lim = limits(v, v.s);
+        v.x = Math.min(lim.x, Math.max(-lim.x, v.x));
+        v.y = Math.min(lim.y, Math.max(-lim.y, v.y));
+      }
+      paint(v, animate);
+    }
+
+    function resetZoom(v, animate) {
+      v.s = 1; v.x = 0; v.y = 0;
+      paint(v, animate);
+    }
+
+    // (px, py) 지점을 기준으로 확대합니다. 좌표는 화면 가운데가 0.
+    function zoomAt(v, scale, px, py, s0, x0, y0) {
+      v.s = scale;
+      v.x = px - (px - x0) * (scale / s0);
+      v.y = py - (py - y0) * (scale / s0);
+    }
+
+    // 범위 밖으로 끌면 고무줄처럼 덜 따라오게
+    function rubber(value, limit) {
+      if (Math.abs(value) <= limit) return value;
+      return Math.sign(value) * (limit + (Math.abs(value) - limit) * 0.35);
+    }
+
+    function moveTrack(offset, animate) {
+      track.classList.toggle('is-animating', !!animate);
+      track.style.transform = `translate3d(${-current * viewW() + offset}px, 0, 0)`;
     }
 
     function setCurrent(index) {
@@ -1524,13 +1609,204 @@
     function goTo(index) {
       const target = (index + photos.length) % photos.length;
       const jump = Math.abs(target - current) > 1;
-      loadSlide(target);
-      track.scrollTo({
-        left: target * track.clientWidth,
-        behavior: jump || reduceMotion ? 'auto' : 'smooth'
-      });
+      resetZoom(views[current], false);
+      setCurrent(target);
+      moveTrack(0, !jump && !reduceMotion);
     }
 
+    // ── 손가락 동작 ──
+    const pointers = new Map();
+    let gesture = null;
+    let lastTap = { time: 0, x: 0, y: 0 };
+
+    function point(e) {
+      const r = viewer.getBoundingClientRect();
+      return { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2 };
+    }
+
+    function pinchInfo() {
+      const [a, b] = [...pointers.values()];
+      return {
+        dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+        mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+      };
+    }
+
+    function startSingle(p, time) {
+      const v = views[current];
+      gesture = {
+        type: 'pending', sx: p.x, sy: p.y, x0: v.x, y0: v.y,
+        t: time, lastX: p.x, lastY: p.y, lastT: time, vx: 0, vy: 0
+      };
+    }
+
+    function cancelPull() {
+      viewer.classList.remove('is-pulling');
+      viewer.style.backgroundColor = '';
+    }
+
+    track.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      try { track.setPointerCapture(event.pointerId); } catch (error) {}
+      pointers.set(event.pointerId, point(event));
+      const v = views[current];
+
+      if (pointers.size === 2) {
+        // 두 번째 손가락이 닿으면 넘기기·닫기를 멈추고 확대로 바꿉니다.
+        if (gesture && gesture.type === 'swipe') moveTrack(0, true);
+        if (gesture && gesture.type === 'pull') { cancelPull(); resetZoom(v, false); }
+        const info = pinchInfo();
+        gesture = { type: 'pinch', dist: info.dist, mid: info.mid, s0: v.s, x0: v.x, y0: v.y };
+      } else if (pointers.size === 1) {
+        startSingle(pointers.get(event.pointerId), event.timeStamp);
+      }
+    });
+
+    track.addEventListener('pointermove', event => {
+      if (!pointers.has(event.pointerId) || !gesture) return;
+      const p = point(event);
+      pointers.set(event.pointerId, p);
+      const v = views[current];
+
+      if (gesture.type === 'pinch') {
+        if (pointers.size < 2) return;
+        const info = pinchInfo();
+        let scale = gesture.s0 * info.dist / gesture.dist;
+        if (scale < 1) scale = 1 - (1 - scale) * 0.4;
+        if (scale > MAX_ZOOM) scale = MAX_ZOOM + (scale - MAX_ZOOM) * 0.3;
+        zoomAt(v, scale, gesture.mid.x, gesture.mid.y, gesture.s0, gesture.x0, gesture.y0);
+        v.x += info.mid.x - gesture.mid.x;
+        v.y += info.mid.y - gesture.mid.y;
+        paint(v, false);
+        return;
+      }
+
+      const dx = p.x - gesture.sx;
+      const dy = p.y - gesture.sy;
+      const dt = event.timeStamp - gesture.lastT;
+      if (dt > 0) {
+        gesture.vx = (p.x - gesture.lastX) / dt;
+        gesture.vy = (p.y - gesture.lastY) / dt;
+      }
+      gesture.lastX = p.x;
+      gesture.lastY = p.y;
+      gesture.lastT = event.timeStamp;
+
+      if (gesture.type === 'pending') {
+        if (Math.hypot(dx, dy) < 8) return;
+        if (v.s > 1.01) gesture.type = 'pan';                       // 확대 중: 사진 이동만
+        else if (Math.abs(dx) > Math.abs(dy)) gesture.type = 'swipe'; // 원래 크기: 옆으로 넘기기
+        else if (dy > 0) { gesture.type = 'pull'; viewer.classList.add('is-pulling'); }
+        else gesture.type = 'none';
+      }
+
+      if (gesture.type === 'pan') {
+        const lim = limits(v, v.s);
+        v.x = rubber(gesture.x0 + dx, lim.x);
+        v.y = rubber(gesture.y0 + dy, lim.y);
+        paint(v, false);
+      } else if (gesture.type === 'swipe') {
+        const atEdge = (current === 0 && dx > 0) || (current === photos.length - 1 && dx < 0);
+        moveTrack(atEdge ? dx * 0.3 : dx, false);
+      } else if (gesture.type === 'pull') {
+        const d = Math.max(0, dy);
+        v.s = Math.max(0.82, 1 - d / 1600);
+        v.x = dx * 0.5;
+        v.y = d;
+        paint(v, false);
+        viewer.style.backgroundColor = `rgba(13, 13, 13, ${Math.max(0.2, 1 - d / 320)})`;
+      }
+    });
+
+    function endPointer(event) {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.delete(event.pointerId);
+      if (!gesture) return;
+      const v = views[current];
+
+      if (gesture.type === 'pinch') {
+        if (pointers.size === 1) {
+          // 손가락 하나가 남으면 이어서 끌어 옮길 수 있게
+          settle(v, true);
+          startSingle([...pointers.values()][0], event.timeStamp);
+          if (v.s > 1.01) gesture.type = 'pan';
+          else gesture.type = 'none';
+          return;
+        }
+        if (pointers.size === 0) { gesture = null; settle(v, true); }
+        return;
+      }
+
+      if (pointers.size > 0) return;
+      const g = gesture;
+      gesture = null;
+
+      if (g.type === 'pan') {
+        settle(v, true);
+      } else if (g.type === 'swipe') {
+        const dx = g.lastX - g.sx;
+        const W = viewW();
+        let target = current;
+        if ((dx < -W * 0.18 || g.vx < -0.45) && current < photos.length - 1) target = current + 1;
+        else if ((dx > W * 0.18 || g.vx > 0.45) && current > 0) target = current - 1;
+        if (target !== current) {
+          resetZoom(v, false);
+          setCurrent(target);
+        }
+        moveTrack(0, true);
+      } else if (g.type === 'pull') {
+        const dy = g.lastY - g.sy;
+        if (event.type === 'pointerup' && (dy > 110 || (dy > 40 && g.vy > 0.6))) {
+          closeViewer();
+        } else {
+          cancelPull();
+          resetZoom(v, true);
+        }
+      } else if (g.type === 'pending' && event.type === 'pointerup' && event.timeStamp - g.t < 300) {
+        handleTap(g, event.timeStamp);
+      }
+    }
+
+    // 두 번 톡톡: 확대 ↔ 원래대로
+    function handleTap(g, time) {
+      const v = views[current];
+      if (time - lastTap.time < 320 && Math.hypot(g.sx - lastTap.x, g.sy - lastTap.y) < 40) {
+        lastTap.time = 0;
+        if (v.s > 1.01) {
+          resetZoom(v, true);
+        } else {
+          zoomAt(v, 2.5, g.sx, g.sy, 1, 0, 0);
+          settle(v, true);
+        }
+      } else {
+        lastTap = { time, x: g.sx, y: g.sy };
+      }
+    }
+
+    track.addEventListener('pointerup', endPointer);
+    track.addEventListener('pointercancel', endPointer);
+    track.addEventListener('lostpointercapture', endPointer);
+
+    // 아이폰 사파리·카톡의 화면 확대를 크게 보기 화면에서만 막습니다.
+    ['gesturestart', 'gesturechange'].forEach(type => {
+      document.addEventListener(type, event => {
+        if (viewer.hasAttribute('open')) event.preventDefault();
+      }, { passive: false });
+    });
+    viewer.addEventListener('touchmove', event => event.preventDefault(), { passive: false });
+
+    // 컴퓨터: 트랙패드 핀치(ctrl + 휠)로 확대
+    viewer.addEventListener('wheel', event => {
+      event.preventDefault();
+      if (!event.ctrlKey) return;
+      const v = views[current];
+      const p = point(event);
+      const scale = Math.min(MAX_ZOOM, Math.max(1, v.s * Math.exp(-event.deltaY * 0.01)));
+      zoomAt(v, scale, p.x, p.y, v.s, v.x, v.y);
+      settle(v, false);
+    }, { passive: false });
+
+    // ── 열기·닫기 ──
     function lockPage() {
       savedScrollY = window.scrollY;
       document.body.style.position = 'fixed';
@@ -1564,11 +1840,10 @@
         viewer.setAttribute('open', '');
       }
 
+      views.forEach(v => resetZoom(v, false));
       setCurrent(index);
-      track.scrollLeft = index * track.clientWidth;
-      requestAnimationFrame(() => {
-        track.scrollLeft = index * track.clientWidth;
-      });
+      moveTrack(0, false);
+      requestAnimationFrame(() => moveTrack(0, false));
     }
 
     function hideViewer() {
@@ -1592,6 +1867,10 @@
 
     // 크게 보다가 닫으면, 갤러리도 마지막으로 본 사진에 맞춰 둡니다.
     function afterClose() {
+      pointers.clear();
+      gesture = null;
+      cancelPull();
+      resetZoom(views[current], false);
       unlockPage();
       sliderTrack.scrollLeft = current * sliderTrack.clientWidth;
       setSlide(current);
@@ -1613,18 +1892,6 @@
       }
     });
 
-    track.addEventListener('scroll', () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const width = track.clientWidth;
-        if (!width) return;
-        const index = Math.round(track.scrollLeft / width);
-        if (index !== current && index >= 0 && index < photos.length) {
-          setCurrent(index);
-        }
-      });
-    }, { passive: true });
-
     $('viewer-close').addEventListener('click', closeViewer);
     $('viewer-prev').addEventListener('click', () => goTo(current - 1));
     $('viewer-next').addEventListener('click', () => goTo(current + 1));
@@ -1639,7 +1906,8 @@
     window.addEventListener('resize', () => {
       sliderTrack.scrollLeft = slideIndex * sliderTrack.clientWidth;
       if (viewer.hasAttribute('open')) {
-        track.scrollLeft = current * track.clientWidth;
+        moveTrack(0, false);
+        settle(views[current], false);
       }
     });
 
@@ -1781,3 +2049,4 @@
   </script>
 </body>
 </html>
+
