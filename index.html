@@ -44,8 +44,8 @@
       --latin: 'Cormorant Garamond', 'Noto Serif KR', serif;
 
       /* 메인 사진에서 보여줄 중심 위치 (가로 세로).
-         두 사람이 화면 밖으로 잘리면 첫 번째 값을 40%~70% 사이로 바꿔 보세요. */
-      --hero-focus: 55% 50%;
+         두 사람이 화면 밖으로 잘리면 첫 번째 값을 40%~60% 사이로 바꿔 보세요. */
+      --hero-focus: 50% 50%;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -118,21 +118,21 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to bottom, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, .12) 30%, rgba(0, 0, 0, 0) 45%),
-        linear-gradient(to top, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 18%);
+        linear-gradient(to bottom, rgba(0, 0, 0, .52) 0%, rgba(0, 0, 0, .3) 18%, rgba(0, 0, 0, .08) 30%, rgba(0, 0, 0, 0) 40%),
+        linear-gradient(to top, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 14%);
     }
 
-    /* 글씨는 사진 위쪽 어두운 부분에 둡니다 */
+    /* 글씨는 사진 위쪽 밤하늘에 둡니다. 화면 높이에 맞춰 같은 자리에 놓이도록 %로 정했어요. */
     .hero-text {
       position: absolute;
-      top: calc(64px + env(safe-area-inset-top));
+      top: calc(max(5.5%, 30px) + env(safe-area-inset-top));
       left: 0;
       right: 0;
       padding: 0 24px;
     }
 
     .hero-top {
-      margin-bottom: 26px;
+      margin-bottom: 18px;
       font-size: 14px;
       font-weight: 300;
       letter-spacing: .32em;
@@ -146,7 +146,7 @@
       letter-spacing: .16em;
       padding-left: .16em;
       line-height: 1.3;
-      text-shadow: 0 1px 14px rgba(0, 0, 0, .25);
+      text-shadow: 0 1px 14px rgba(0, 0, 0, .35);
     }
 
     .hero-sep {
@@ -159,12 +159,13 @@
     }
 
     .hero-meta {
-      margin-top: 16px;
+      margin-top: 12px;
       font-family: var(--sans);
       font-size: 13px;
-      line-height: 1.85;
+      line-height: 1.75;
       letter-spacing: .04em;
-      color: rgba(255, 255, 255, .86);
+      color: rgba(255, 255, 255, .88);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, .35);
     }
 
     .hero-cue {
@@ -762,6 +763,30 @@
       color: var(--gray);
     }
 
+    /* 셔틀버스 시간 */
+    .shuttle + .shuttle { margin-top: 12px; }
+
+    .shuttle-times {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .shuttle-times span {
+      padding: 2px 9px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--paper);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
+    }
+
+    .shuttle + .route-step { margin-top: 12px; }
+
     .route-source {
       margin-top: 14px;
       text-align: left;
@@ -820,7 +845,7 @@
 
     .acc-body {
       margin: 0 18px;
-      padding: 16px 0 18px;
+      padding: 2px 0 4px;
       border-top: 1px solid var(--line);
     }
 
@@ -833,7 +858,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 15px 0;
     }
+
+    .acc-row + .acc-row { border-top: 1px solid #efedea; }
 
     .acc-who {
       display: block;
@@ -1080,6 +1108,20 @@
           </dd>
         </div>
         <div class="route">
+          <dt>셔틀<br>버스</dt>
+          <dd>
+            <div class="shuttle">
+              <p class="shuttle-way">이대역 3번 출구 앞 → 동문회관</p>
+              <p class="shuttle-times"><span>12:20</span><span>12:40</span></p>
+            </div>
+            <div class="shuttle">
+              <p class="shuttle-way">동문회관 → 이대역</p>
+              <p class="shuttle-times"><span>14:10</span><span>14:30</span></p>
+            </div>
+            <span class="route-step">돌아가실 때는 동문회관 지하 1층 던킨도너츠 앞에서 타시면 됩니다.</span>
+          </dd>
+        </div>
+        <div class="route">
           <dt>버스</dt>
           <dd>‘이대 후문’ 또는 ‘이대부중’ 정류장 하차</dd>
         </div>
@@ -1120,6 +1162,20 @@
               </div>
               <button class="copy-btn" type="button" data-copy="우리은행 1002-836-230342">복사</button>
             </div>
+            <div class="acc-row">
+              <div>
+                <span class="acc-who">아버지 김도현</span>
+                <span class="acc-num">우리은행 125-07-026440</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="우리은행 125-07-026440">복사</button>
+            </div>
+            <div class="acc-row">
+              <div>
+                <span class="acc-who">어머니 서재영</span>
+                <span class="acc-num">농협 301034-52-071774</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="농협 301034-52-071774">복사</button>
+            </div>
           </div>
         </details>
 
@@ -1135,6 +1191,20 @@
                 <span class="acc-num">우리은행 1002-452-670887</span>
               </div>
               <button class="copy-btn" type="button" data-copy="우리은행 1002-452-670887">복사</button>
+            </div>
+            <div class="acc-row">
+              <div>
+                <span class="acc-who">아버지 김남진</span>
+                <span class="acc-num">우리은행 1002-542-896850</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="우리은행 1002-542-896850">복사</button>
+            </div>
+            <div class="acc-row">
+              <div>
+                <span class="acc-who">어머니 김은영</span>
+                <span class="acc-num">신한은행 110-165-338040</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="신한은행 110-165-338040">복사</button>
             </div>
           </div>
         </details>
@@ -1170,17 +1240,18 @@
 
   <script>
     // ───────── 사진 설정 ─────────
-    // index.html과 같은 폴더에 main2.jpg, gallery1.jpg ~ gallery15.jpg 를 올려 주세요.
-    // 확장자(.JPG .jpeg .png .webp)나 첫 글자 대소문자(Gallery1)가 달라도 자동으로 찾아 봅니다.
-    const PHOTO_COUNT = 15;
+    // 갤러리 사진은 index.html과 같은 폴더에 1.jpg, 2.jpg, 3.jpg … 처럼 번호로 올려 주세요.
+    // 확장자(.jpg .JPG .jpeg .png .webp)가 섞여 있어도 자동으로 찾아 봅니다.
+    // 사진을 더 넣거나 빼면 PHOTO_COUNT 숫자만 바꿔 주세요.
+    const PHOTO_COUNT = 25;
     const PHOTO_EXT = 'jpg';
 
-    // 확장자가 다른 사진만 따로 적어 주세요. { 사진 번호: '확장자' }
-    const EXT_EXCEPTIONS = { 1: 'JPG' };
+    // 확장자를 확실히 아는 사진은 적어 두면 조금 더 빨리 뜹니다. 예) { 3: 'JPG', 7: 'png' }
+    const EXT_EXCEPTIONS = {};
 
     const EXTENSIONS = ['jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG', 'webp', 'WEBP'];
 
-    // 'gallery1' → ['gallery1.JPG', 'gallery1.jpg', ..., 'Gallery1.JPG', ...]
+    // '1' → ['1.jpg', '1.JPG', '1.jpeg', …]
     function sourcesFor(name, ext = PHOTO_EXT) {
       const names = [name, name.charAt(0).toUpperCase() + name.slice(1)];
       const list = [];
@@ -1209,8 +1280,8 @@
     const photos = Array.from({ length: PHOTO_COUNT }, (_, i) => {
       const ext = EXT_EXCEPTIONS[i + 1] || PHOTO_EXT;
       return {
-        file: `gallery${i + 1}.${ext}`,
-        sources: sourcesFor(`gallery${i + 1}`, ext),
+        file: `${i + 1}.${ext}`,
+        sources: sourcesFor(`${i + 1}`, ext),
         alt: `준수와 대연의 웨딩 사진 ${i + 1}`
       };
     });
@@ -1282,16 +1353,37 @@
 
       const thumbImg = document.createElement('img');
       thumbImg.alt = '';
-      thumbImg.loading = 'lazy';
       thumbImg.decoding = 'async';
-      rememberFound(photo, thumbImg);
-      loadWithFallback(thumbImg, photo.sources, () => { thumbImg.hidden = true; });
 
       thumb.append(thumbImg);
       thumb.addEventListener('click', () => slideTo(index));
       thumbsBox.append(thumb);
       thumbs.push(thumb);
     });
+
+    // 작은 사진은 줄에서 보이는 것만 불러옵니다.
+    function loadThumb(index) {
+      const img = thumbs[index].querySelector('img');
+      if (img.dataset.started) return;
+      img.dataset.started = '1';
+      rememberFound(photos[index], img);
+      loadWithFallback(img, photos[index].sources, () => { img.hidden = true; });
+    }
+
+    const thumbObserver = 'IntersectionObserver' in window
+      ? new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            thumbObserver.unobserve(entry.target);
+            loadThumb(thumbs.indexOf(entry.target));
+          });
+        }, { root: thumbsBox, rootMargin: '0px 200px' })
+      : null;
+
+    function startThumbs() {
+      if (thumbObserver) thumbs.forEach(thumb => thumbObserver.observe(thumb));
+      else thumbs.forEach((thumb, i) => loadThumb(i));
+    }
 
     function loadMainSlide(index) {
       const slide = slides[index];
@@ -1369,12 +1461,14 @@
           galleryObserver.disconnect();
           galleryReady = true;
           loadAround(slideIndex);
+          startThumbs();
         }
       }, { rootMargin: '800px 0px' });
       galleryObserver.observe(sliderTrack);
     } else {
       galleryReady = true;
       loadAround(slideIndex);
+      startThumbs();
     }
 
     // ───────── 사진 크게 보기 ─────────
