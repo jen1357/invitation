@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김준수 · 김대연 결혼합니다</title>
+<meta name="claude:search" content="A mobile wedding invitation page. It opens on a framed night photo of the couple by the Han River, centred on a dark page with their names above and the date below, then shows the greeting, a calendar with a days-left line, a swipeable photo album with a full-screen viewer, directions with an embedded map, shuttle times and map-app links, and gift account details with copy buttons. Monochrome, editorial, chic style.">
+<meta name="description" content="2027년 2월 27일 토요일 오후 1시, 연세대학교 동문회관">
+<meta property="og:type" content="website">
+<meta property="og:title" content="김준수 · 김대연 결혼합니다">
+<meta property="og:description" content="2027년 2월 27일 토요일 오후 1시 · 연세대학교 동문회관">
+<!-- 카카오톡 공유 미리보기: thumb.jpg(가로 1200 × 세로 600)를 index.html과 같은 폴더에 올려 주세요.
+     미리보기 사진을 바꾼 뒤에는 ?v=1 을 ?v=2, ?v=3 … 으로 올려야 카톡이 새 사진을 가져갑니다. -->
+<meta property="og:url" content="https://jen1357.github.io/invitation/">
+<meta property="og:image" content="https://jen1357.github.io/invitation/thumb.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400&family=Noto+Serif+KR:wght@300;400;500&family=Cormorant+Garamond:wght@300&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE: 조용하고 단정한 초대. 장식 대신 여백과 가는 선.
+   IDEA: 어두운 바탕 한가운데 야경 사진 한 장을 액자처럼 걸고, 위에 이름·아래에 날짜만 둔 표지.
+   PICTURE: 한강 야경 앞 두 사람(표지), 가로등만 남긴 밤하늘(마지막 장).
+   COLOUR and TYPE: 밤의 남흑 #0b0d12 + 차가운 종이색 #f5f4f1 + 부케의 장미색 한 점. Bodoni Moda(숫자·영문) · Noto Serif KR(제목) · Pretendard(본문).
+   LAYOUT: 모바일 한 줄 흐름, 최대 480px. 표지(밤) → 본문(종이) → 마무리(밤). */
+:root{--night:#0b0d12;--moon:#ebe9e4;--paper:#f5f4f1;--ink:#141518;--mute:#7d7e83;--line:rgba(20,21,24,.13);--rose:#8f1d24;
+  --display:"Bodoni Moda","Noto Serif KR",serif;--serif:"Noto Serif KR",serif;--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:15.5px/1.8 var(--sans);letter-spacing:-.01em;word-break:keep-all;overflow-x:clip;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+.wrap{max-width:480px;margin:0 auto}
+.sec{background:var(--paper);padding:104px 28px;text-align:center}
+.eyebrow{font:400 14px/1 var(--serif);letter-spacing:.3em;padding-left:.3em;color:var(--mute);margin:0 0 44px}
+.title{font:400 21px/1.5 var(--serif);letter-spacing:.06em;margin:0 0 40px;text-wrap:balance}
+.vr{width:1px;height:44px;background:var(--line);margin:44px auto;border:0}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- ───────── 표지 ───────── -->
+<style>
+.cover{background:var(--night);color:var(--moon);min-height:100vh;min-height:100svh;padding:clamp(56px,11vh,112px) 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cover .who{margin:0;padding-left:.2em;font:300 clamp(15px,4.2vw,19px)/1.5 var(--serif);letter-spacing:.2em}
+.cover .who i{display:inline-block;font-style:normal;margin:0 .75em 0 .55em;opacity:.8}
+.cover figure{width:72%;aspect-ratio:3/4;margin:clamp(30px,4.5vh,48px) 0 clamp(40px,6vh,60px);overflow:hidden;background:#1a1918}
+.cover figure img{width:100%;height:100%;object-fit:cover}
+.cover .date{display:block;margin:0;padding-left:.06em;font:300 clamp(30px,8.4vw,40px)/1 "Cormorant Garamond",serif;letter-spacing:.06em;font-variant-numeric:lining-nums}
+.cover .meta{margin:clamp(16px,2.4vh,22px) 0 0;padding-left:.16em;font:300 clamp(13px,3.6vw,16px)/1.95 var(--serif);letter-spacing:.16em}
+.js .cover>*{opacity:0;transform:translateY(10px);animation:up 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+.js .cover>:nth-child(2){animation-delay:.3s}.js .cover>:nth-child(3){animation-delay:.8s}.js .cover>:nth-child(4){animation-delay:1s}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .cover>*{opacity:1;transform:none}}
+</style>
+<header class="cover wrap">
+  <h1 class="who">김준수<i aria-hidden="true">·</i>김대연</h1>
+  <figure>
+    <!-- cover.jpg는 images 폴더나 index.html과 같은 폴더, 어느 쪽에 올려도 됩니다 -->
+    <img src="images/cover.jpg" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='cover.jpg'}" alt="한강 야경 앞에서 마주 보고 선 두 사람" width="1200" height="1600" fetchpriority="high">
+  </figure>
+  <time class="date" datetime="2027-02-27T13:00+09:00">2027. 02. 27</time>
+  <p class="meta">토요일 오후 1시<br>연세대학교 동문회관</p>
+</header>
+
+<!-- 표지(밤)에서 본문(종이)으로 넘어가는 구간 -->
+<style>
+.fade{height:clamp(180px,30vh,280px);background:linear-gradient(#0b0d12 0%,#101217 10%,#1e2025 20%,#34363b 30%,#525357 40%,#747577 50%,#99999a 60%,#bbbbbb 70%,#d9d8d6 80%,#edecea 90%,#f5f4f1 100%)}
+</style>
+<div class="fade wrap" aria-hidden="true"></div>
+
+<!-- ───────── 인사말 ───────── -->
+<style>
+.poem{font:300 15.5px/2.15 var(--serif);margin:0;letter-spacing:.01em;text-wrap:balance}
+.poem+.poem{margin-top:26px}
+.family{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:baseline;column-gap:8px;row-gap:14px;font-size:15px}
+.family p{display:contents}
+.family .par{color:var(--ink)}
+.family .rel{color:var(--mute);font-size:13px;text-align:left}
+.family b{font:500 17px/1 var(--serif);letter-spacing:.08em}
+</style>
+<section class="sec wrap" id="invite" style="padding-top:40px">
+  <h2 class="eyebrow rv">모시는 글</h2>
+  <p class="poem rv">좋은 사람을 만나 결혼합니다.</p>
+  <p class="poem rv">지금까지 보내주신 관심과 응원에 감사드리며,<br>앞으로도 서로 아끼며 잘 살겠습니다.</p>
+  <p class="poem rv">소중한 분들을 모시고<br>새로운 시작을 함께 하고자 합니다.<br>저희의 첫걸음을 따뜻하게 지켜봐 주세요.</p>
+  <hr class="vr">
+  <div class="family rv">
+    <p><span class="par">김도현 · 서재영</span><span class="rel">의 아들</span><b>김준수</b></p>
+    <p><span class="par">김남진 · 김은영</span><span class="rel">의 딸</span><b>김대연</b></p>
+  </div>
+</section>
+
+<!-- ───────── 예식 일시 ───────── -->
+<style>
+#day{border-top:1px solid var(--line)}
+.when{margin:0;font:400 16px/1.6 var(--sans);letter-spacing:.01em}
+.where-line{margin:4px 0 52px;font:400 14px/1.6 var(--sans);color:var(--mute)}
+.cal{max-width:320px;margin:0 auto;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.cal-h{margin:0 0 20px;font:300 30px/1 var(--sans);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;font:400 14px/1 var(--sans)}
+.grid i{font:500 11px/1 var(--sans);font-style:normal;color:var(--mute);padding:0 0 14px}
+.grid span{height:40px;display:grid;place-items:center;color:var(--ink)}
+.grid .sun{color:var(--rose)}
+.grid .on{position:relative;color:#fff;font-weight:600}
+.grid .on::before{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:var(--ink)}
+.grid em{font-style:normal}
+.grid .on em{position:relative}
+.dday{margin:40px 0 0;font:400 14px/1.6 var(--sans);color:var(--mute)}
+.dday b{color:var(--ink);font-weight:600}
+</style>
+<section class="sec wrap" id="day">
+  <h2 class="eyebrow rv">예식 안내</h2>
+  <p class="when rv">2027년 2월 27일 토요일 오후 1시</p>
+  <p class="where-line rv">연세대학교 동문회관 3층</p>
+  <div class="cal rv" aria-label="2027년 2월 달력">
+    <p class="cal-h">2</p>
+    <div class="grid" id="grid"></div>
+  </div>
+  <p class="dday rv" id="dday">&nbsp;</p>
+</section>
+
+<!-- ───────── 함께한 순간 (사진첩) ───────── -->
+<style>
+    /* ───────── 갤러리 ───────── */
+    #gallery {
+      border-top: 1px solid var(--line);
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .gallery-sub {
+      margin: -28px 0 32px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--mute);
+    }
+
+    [hidden] { display: none !important; }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      background: #e9e8e4;
+      touch-action: pan-y;          /* 세로 스크롤은 그대로, 가로 밀기는 직접 처리 */
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .slider-track {
+      display: flex;
+      align-items: flex-start;
+      will-change: transform;
+    }
+
+    .slider-track.is-animating { transition: transform .38s cubic-bezier(.22, .61, .36, 1); }
+
+    .slide {
+      position: relative;
+      flex: 0 0 100%;
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #e9e8e4;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity .5s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .slide img.is-loaded,
+    .thumb img.is-loaded { opacity: 1; }
+
+    .slide-error {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font: 12.5px/1.6 var(--sans);
+      color: var(--mute);
+    }
+
+    .slider-nav {
+      position: absolute;
+      top: 50%;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-top: -22px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35));
+    }
+
+    .slider-nav svg { width: 24px; height: 24px; }
+    .slider-prev { left: 2px; }
+    .slider-next { right: 2px; }
+
+    .slider-count {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 4px 9px;
+      background: rgba(11, 17, 26, .45);
+      color: #fff;
+      font: 500 11px/1.4 var(--sans);
+      letter-spacing: .14em;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .thumbs {
+      position: relative;
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 0 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .thumbs::-webkit-scrollbar { display: none; }
+    .thumbs::after { content: ''; flex: 0 0 14px; }
+
+    .thumb {
+      position: relative;
+      flex: 0 0 52px;
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #e9e8e4;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: .38;
+      transition: opacity .3s ease;
+    }
+
+    .thumb.is-active { opacity: 1; }
+
+    .thumb.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--rose);
+    }
+
+    .thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+
+    /* ───────── 사진 크게 보기 ───────── */
+    .viewer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: #0b111a;
+      color: #fff;
+      overflow: hidden;
+      font-family: var(--sans);
+    }
+
+    .viewer:not([open]) { display: none; }
+    .viewer::backdrop { background: transparent; }
+
+    /* 크게 보기 화면에서는 휴대폰 기본 확대를 막고 직접 처리합니다 */
+    .viewer {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .viewer:focus,
+    .viewer:focus-visible { outline: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .viewer[open] { animation: fade .25s ease-out; }
+    }
+
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+    .viewer-track {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      will-change: transform;
+    }
+
+    .viewer-track.is-animating { transition: transform .32s cubic-bezier(.22, .61, .36, 1); }
+
+    .viewer-slide {
+      position: relative;
+      flex: 0 0 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .viewer-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform-origin: 50% 50%;
+      will-change: transform;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .viewer-slide img.is-animating { transition: transform .28s cubic-bezier(.22, .61, .36, 1); }
+
+    .viewer-close,
+    .viewer-bar { transition: opacity .2s; }
+
+    .viewer.is-pulling .viewer-close,
+    .viewer.is-pulling .viewer-bar { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .viewer-track.is-animating,
+      .viewer-slide img.is-animating { transition-duration: .01s; }
+    }
+
+    .viewer-error {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .viewer-slide.is-error img { visibility: hidden; }
+    .viewer-slide.is-error .viewer-error { display: grid; }
+
+    .viewer-close {
+      position: absolute;
+      top: calc(10px + env(safe-area-inset-top));
+      right: 8px;
+      z-index: 2;
+    }
+
+    .viewer-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .viewer-btn {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: rgba(255, 255, 255, .9);
+      cursor: pointer;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
+    }
+
+    .viewer-btn svg { width: 22px; height: 22px; }
+
+    .viewer-count {
+      min-width: 64px;
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, .85);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+    }
+</style>
+    <!-- 함께한 순간 -->
+<section class="sec wrap" id="gallery" aria-labelledby="gallery-title">
+  <h2 class="eyebrow rv" id="gallery-title">함께한 순간</h2>
+  <p class="gallery-sub rv">옆으로 넘기거나 눌러서 크게 볼 수 있습니다.</p>
+
+  <div class="slider">
+    <div class="slider-track" id="slider-track"></div>
+
+    <button class="slider-nav slider-prev" id="slider-prev" type="button" aria-label="이전 사진">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>
+    </button>
+    <button class="slider-nav slider-next" id="slider-next" type="button" aria-label="다음 사진">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7"/></svg>
+    </button>
+
+    <span class="slider-count" id="slider-count" aria-live="polite" aria-atomic="true"></span>
+  </div>
+
+  <div class="thumbs" id="thumbs" aria-label="사진 목록"></div>
+
+  <noscript>
+    <p class="gallery-sub" style="margin: 0;">사진을 보려면 브라우저의 자바스크립트를 켜 주세요.</p>
+  </noscript>
+</section>
+
+<!-- ───────── 오시는 길 ───────── -->
+<style>
+#where{border-top:1px solid var(--line)}
+.venue{font:400 21px/1.4 var(--serif);letter-spacing:.04em;margin:0}
+.addr{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 28px;color:var(--mute);font-size:14px}
+.chip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 12.5px/1 var(--sans);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:32px}
+.chip:active{background:rgba(0,0,0,.05)}
+.map{position:relative;aspect-ratio:4/3;border:1px solid var(--line);border-bottom:0;background:#e9e8e4;overflow:hidden}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.85) contrast(1.02)}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink)}
+.maps a{display:grid;place-items:center;min-height:50px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.02em}
+.maps a+a{border-left:1px solid var(--line)}
+.maps a:active{background:var(--ink);color:var(--paper)}
+.guide{display:inline-block;margin:20px 0 0;padding:6px 2px;color:var(--rose);font:600 14px/1.4 var(--sans);letter-spacing:.01em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.how{margin:44px 0 0;padding:0;list-style:none;text-align:left}
+.how>li{display:grid;grid-template-columns:4.6em 1fr;gap:12px;padding:20px 2px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.75}
+.how>li:last-child{border-bottom:1px solid var(--line)}
+.how b{font:500 13.5px/1.75 var(--sans);color:var(--ink)}
+.how span{color:#3b3c40}
+.times{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.times li{font:500 13px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.02em;padding:8px 10px;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+</style>
+<section class="sec wrap" id="where">
+  <h2 class="eyebrow rv">오시는 길</h2>
+  <p class="venue rv">연세대학교 동문회관</p>
+  <div class="addr rv"><span id="addr">서울특별시 서대문구 연세로 50 · 3층</span><button class="chip" data-copy="서울특별시 서대문구 연세로 50 연세대학교 동문회관">주소 복사</button></div>
+  <div class="map rv">
+    <iframe title="연세대학교 동문회관 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8F%99%EB%AC%B8%ED%9A%8C%EA%B4%80&hl=ko&z=16&output=embed"></iframe>
+  </div>
+  <div class="maps rv">
+    <a href="https://map.naver.com/p/search/%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8F%99%EB%AC%B8%ED%9A%8C%EA%B4%80" target="_blank" rel="noopener">네이버 지도</a>
+    <a href="https://map.kakao.com/link/search/%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8F%99%EB%AC%B8%ED%9A%8C%EA%B4%80" target="_blank" rel="noopener">카카오맵</a>
+    <a href="tmap://search?name=%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8F%99%EB%AC%B8%ED%9A%8C%EA%B4%80">티맵</a>
+  </div>
+  <a class="guide rv" href="https://www.ysab.co.kr/about.php?mid=m01_04" target="_blank" rel="noopener">동문회관 오시는 길 자세히 보기 →</a>
+
+  <!-- 동문회관 홈페이지 '오시는 길'·'주차 안내' 기준 -->
+  <ul class="how rv">
+    <li><b>지하철</b><span>2호선 이대역 3번 출구</span></li>
+    <li><b>셔틀버스</b><span>이대역 3번 출구 앞 출발
+      <ul class="times" aria-label="셔틀버스 출발 시간"><li>12:20</li><li>12:40</li></ul></span></li>
+    <li><b>버스</b><span>이대후문 · 이대부중 정류장 하차</span></li>
+    <li><b>자가용</b><span>내비게이션에 ‘연세동문회관’ 검색<br>동문회관 주차장 이용 시 2시간 무료</span></li>
+  </ul>
+</section>
+
+<!-- ───────── 마음 전하실 곳 ───────── -->
+<style>
+#gift{border-top:1px solid var(--line)}
+.note{color:var(--mute);font-size:14px;line-height:1.85;margin:0 0 36px}
+.acc{text-align:left;border-top:1px solid var(--ink)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 4px;cursor:pointer;font:400 15.5px/1 var(--serif);letter-spacing:.06em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:9px;height:9px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:translateY(-3px) rotate(45deg);transition:transform .3s}
+.acc details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-top:1px dashed var(--line)}
+.row p{margin:0;font-size:14px;line-height:1.55}
+.row small{display:block;color:var(--mute);font-size:12.5px}
+.row .num{white-space:nowrap}
+.acc details>.row:last-child{padding-bottom:20px}
+</style>
+<section class="sec wrap" id="gift">
+  <h2 class="eyebrow rv">마음 전하실 곳</h2>
+  <p class="note rv">참석이 어려우신 분들을 위해 적어 두었습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+  <div class="acc rv">
+    <details>
+      <summary>신랑측</summary>
+      <div class="row"><p><small>신랑</small>김준수 · <span class="num">우리 1002-836-230342</span></p><button class="chip" data-copy="우리 1002-836-230342">복사</button></div>
+      <div class="row"><p><small>아버지</small>김도현 · <span class="num">우리 125-07-026440</span></p><button class="chip" data-copy="우리 125-07-026440">복사</button></div>
+      <div class="row"><p><small>어머니</small>서재영 · <span class="num">농협 301034-52-071774</span></p><button class="chip" data-copy="농협 301034-52-071774">복사</button></div>
+    </details>
+    <details>
+      <summary>신부측</summary>
+      <div class="row"><p><small>신부</small>김대연 · <span class="num">우리 1002-452-670887</span></p><button class="chip" data-copy="우리 1002-452-670887">복사</button></div>
+      <div class="row"><p><small>아버지</small>김남진 · <span class="num">우리 1002-542-896850</span></p><button class="chip" data-copy="우리 1002-542-896850">복사</button></div>
+      <div class="row"><p><small>어머니</small>김은영 · <span class="num">신한 110-165-338040</span></p><button class="chip" data-copy="신한 110-165-338040">복사</button></div>
+    </details>
+  </div>
+</section>
+
+<!-- ───────── 마무리 ───────── -->
+<style>
+.end{position:relative;background:var(--night);color:var(--moon);text-align:center;padding-bottom:84px}
+.end:not(:has(img)){padding-top:84px}
+.end img{width:100%;aspect-ratio:1080/500;object-fit:cover;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.end h2{font:300 22px/1 var(--serif);margin:-6px 0 18px;letter-spacing:.24em;padding-left:.24em}
+.end p{margin:0;font-size:13.5px;opacity:.7;letter-spacing:.06em}
+.share{margin-top:40px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(235,233,228,.35);background:transparent;color:var(--moon);font:500 13px/1 var(--sans);letter-spacing:.04em;padding:0 22px;min-height:46px;border-radius:999px;cursor:pointer}
+.share:active{background:rgba(235,233,228,.08)}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,12px);background:var(--ink);color:#fff;font-size:13.5px;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<footer class="end wrap">
+  <img src="images/night.jpg" alt="" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='night.jpg'}else{this.remove()}">
+  <h2 class="rv">감사합니다</h2>
+  <p class="rv">김준수 · 김대연</p>
+  <button class="share rv" data-copy="url">청첩장 링크 복사</button>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+  <!-- 사진 크게 보기 -->
+  <dialog class="viewer" id="viewer" aria-label="사진 크게 보기" autofocus>
+    <div class="viewer-track" id="viewer-track"></div>
+
+    <button class="viewer-btn viewer-close" id="viewer-close" type="button" aria-label="닫기">
+      <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l12 12M17 5 5 17"/></svg>
+    </button>
+
+    <div class="viewer-bar">
+      <button class="viewer-btn" id="viewer-prev" type="button" aria-label="이전 사진">
+        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 4.5 7 11l6.5 6.5"/></svg>
+      </button>
+      <span class="viewer-count" id="viewer-count" aria-live="polite" aria-atomic="true"></span>
+      <button class="viewer-btn" id="viewer-next" type="button" aria-label="다음 사진">
+        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8.5 4.5 15 11l-6.5 6.5"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+<script>
+(() => {
+    // ───────── 사진 설정 ─────────
+    // 갤러리 사진은 index.html과 같은 폴더에 1.jpg, 2.jpg, 3.jpg … 처럼 번호로 올려 주세요.
+    // 확장자(.jpg .JPG .jpeg .png .webp)가 섞여 있어도 자동으로 찾아 봅니다.
+    // 사진을 더 넣거나 빼면 PHOTO_COUNT 숫자만 바꿔 주세요.
+    const PHOTO_COUNT = 25;
+    const PHOTO_EXT = 'jpg';
+
+    // 사진이 들어 있는 폴더. index.html과 같은 폴더면 '' 그대로, images 폴더에 있으면 'images/'로 바꿔 주세요.
+    const PHOTO_DIR = '';
+
+    // 확장자를 확실히 아는 사진은 적어 두면 조금 더 빨리 뜹니다. 예) { 3: 'JPG', 7: 'png' }
+    const EXT_EXCEPTIONS = {};
+
+    const EXTENSIONS = ['jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG', 'webp', 'WEBP'];
+
+    // '1' → ['1.jpg', '1.JPG', '1.jpeg', …]
+    function sourcesFor(name, ext = PHOTO_EXT) {
+      const names = [name, name.charAt(0).toUpperCase() + name.slice(1)];
+      const list = [];
+      names.forEach(base => [ext, ...EXTENSIONS].forEach(ext => {
+        const file = `${base}.${ext}`;
+        if (!list.includes(file)) list.push(file);
+      }));
+      return list;
+    }
+
+    // 파일이 없으면 다음 후보 이름으로 다시 시도합니다.
+    function loadWithFallback(img, sources, onFail) {
+      let next = 0;
+      function tryNext() {
+        if (next >= sources.length) {
+          img.removeEventListener('error', tryNext);
+          if (onFail) onFail();
+          return;
+        }
+        img.src = sources[next++];
+      }
+      img.addEventListener('error', tryNext);
+      tryNext();
+    }
+
+    const photos = Array.from({ length: PHOTO_COUNT }, (_, i) => {
+      const ext = EXT_EXCEPTIONS[i + 1] || PHOTO_EXT;
+      return {
+        file: PHOTO_DIR + `${i + 1}.${ext}`,
+        sources: sourcesFor(`${i + 1}`, ext).map(file => PHOTO_DIR + file),
+        alt: `준수와 대연의 웨딩 사진 ${i + 1}`
+      };
+    });
+
+    const $ = id => document.getElementById(id);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ───────── 갤러리 ─────────
+    const sliderTrack = $('slider-track');
+    const thumbsBox = $('thumbs');
+    const sliderCount = $('slider-count');
+    const slides = [];
+    const thumbs = [];
+    let slideIndex = 0;
+    let galleryReady = false;
+    let suppressClick = false;
+
+    // 사진을 찾으면 그 파일 이름을 기억해 두고 다른 곳에서도 씁니다.
+    function rememberFound(photo, img) {
+      img.addEventListener('load', () => {
+        img.classList.add('is-loaded');
+        photo.sources = [img.getAttribute('src')];
+      }, { once: true });
+    }
+
+    photos.forEach((photo, index) => {
+      const slide = document.createElement('button');
+      slide.type = 'button';
+      slide.className = 'slide';
+      slide.setAttribute('aria-label', `${index + 1}번 사진 크게 보기`);
+      slide.setAttribute('aria-haspopup', 'dialog');
+
+      const img = document.createElement('img');
+      img.alt = photo.alt;
+      img.decoding = 'async';
+      img.draggable = false;
+
+      slide.append(img);
+      slide.addEventListener('click', event => {
+        if (suppressClick) { event.preventDefault(); return; }
+        openViewer(index);
+      });
+      sliderTrack.append(slide);
+      slides.push(slide);
+
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.className = 'thumb';
+      thumb.setAttribute('aria-label', `${index + 1}번 사진 보기`);
+
+      const thumbImg = document.createElement('img');
+      thumbImg.alt = '';
+      thumbImg.decoding = 'async';
+
+      thumb.append(thumbImg);
+      thumb.addEventListener('click', () => slideTo(index));
+      thumbsBox.append(thumb);
+      thumbs.push(thumb);
+    });
+
+    // 작은 사진은 줄에서 보이는 것만 불러옵니다.
+    function loadThumb(index) {
+      const img = thumbs[index].querySelector('img');
+      if (img.dataset.started) return;
+      img.dataset.started = '1';
+      rememberFound(photos[index], img);
+      loadWithFallback(img, photos[index].sources, () => { img.hidden = true; });
+    }
+
+    const thumbObserver = 'IntersectionObserver' in window
+      ? new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            thumbObserver.unobserve(entry.target);
+            loadThumb(thumbs.indexOf(entry.target));
+          });
+        }, { root: thumbsBox, rootMargin: '0px 200px' })
+      : null;
+
+    function startThumbs() {
+      if (thumbObserver) thumbs.forEach(thumb => thumbObserver.observe(thumb));
+      else thumbs.forEach((thumb, i) => loadThumb(i));
+    }
+
+    function loadMainSlide(index) {
+      const slide = slides[index];
+      if (!slide || slide.dataset.started) return;
+      slide.dataset.started = '1';
+
+      const img = slide.querySelector('img');
+      rememberFound(photos[index], img);
+      loadWithFallback(img, photos[index].sources, () => {
+        img.hidden = true;
+        const error = document.createElement('span');
+        error.className = 'slide-error';
+        error.textContent = `${photos[index].file} 파일을 찾지 못했어요.`;
+        slide.append(error);
+      });
+    }
+
+    // 보고 있는 사진과 양옆 사진만 미리 불러옵니다.
+    function loadAround(index) {
+      if (!galleryReady) return;
+      [index, index + 1, index - 1].forEach(i => {
+        loadMainSlide((i + photos.length) % photos.length);
+      });
+    }
+
+    // 갤러리 위치는 '사진 한 장 = 100%'로 잡아서, 화면 폭이 소수점인 폰에서도 이전 사진이 비치지 않습니다.
+    function placeTrack(offset, animate) {
+      sliderTrack.classList.toggle('is-animating', !!animate);
+      sliderTrack.style.transform = `translate3d(${-slideIndex * 100}%, 0, 0) translate3d(${offset}px, 0, 0)`;
+    }
+
+    function setSlide(index) {
+      slideIndex = index;
+      sliderCount.textContent = `${index + 1} / ${photos.length}`;
+
+      thumbs.forEach((thumb, i) => {
+        thumb.classList.toggle('is-active', i === index);
+        if (i === index) thumb.setAttribute('aria-current', 'true');
+        else thumb.removeAttribute('aria-current');
+      });
+
+      const active = thumbs[index];
+      thumbsBox.scrollTo({
+        left: active.offsetLeft - (thumbsBox.clientWidth - active.offsetWidth) / 2,
+        behavior: reduceMotion ? 'auto' : 'smooth'
+      });
+
+      loadAround(index);
+    }
+
+    function slideTo(index) {
+      const target = (index + photos.length) % photos.length;
+      const jump = Math.abs(target - slideIndex) > 1;
+      setSlide(target);
+      placeTrack(0, !jump && !reduceMotion);
+    }
+
+    // 손가락으로 옆으로 밀기
+    let sliderDrag = null;
+
+    sliderTrack.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      sliderDrag = {
+        id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0,
+        lastX: event.clientX, lastT: event.timeStamp, vx: 0, mode: null
+      };
+    });
+
+    sliderTrack.addEventListener('pointermove', event => {
+      const d = sliderDrag;
+      if (!d || event.pointerId !== d.id) return;
+      const dx = event.clientX - d.x;
+      const dy = event.clientY - d.y;
+
+      if (!d.mode) {
+        if (Math.hypot(dx, dy) < 8) return;
+        d.mode = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v';
+        if (d.mode === 'h') {
+          try { sliderTrack.setPointerCapture(event.pointerId); } catch (error) {}
+        }
+      }
+      if (d.mode !== 'h') return;
+
+      const dt = event.timeStamp - d.lastT;
+      if (dt > 0) d.vx = (event.clientX - d.lastX) / dt;
+      d.lastX = event.clientX;
+      d.lastT = event.timeStamp;
+      d.dx = dx;
+
+      const atEdge = (slideIndex === 0 && dx > 0) || (slideIndex === photos.length - 1 && dx < 0);
+      placeTrack(atEdge ? dx * 0.3 : dx, false);
+    });
+
+    function endSliderDrag(event) {
+      const d = sliderDrag;
+      if (!d || event.pointerId !== d.id) return;
+      sliderDrag = null;
+      if (d.mode !== 'h') return;
+
+      // 밀고 난 뒤 손을 뗄 때 사진이 열리지 않게
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 400);
+
+      const width = sliderTrack.getBoundingClientRect().width;
+      let target = slideIndex;
+      if (event.type === 'pointerup') {
+        if ((d.dx < -width * 0.18 || d.vx < -0.45) && slideIndex < photos.length - 1) target = slideIndex + 1;
+        else if ((d.dx > width * 0.18 || d.vx > 0.45) && slideIndex > 0) target = slideIndex - 1;
+      }
+      if (target !== slideIndex) setSlide(target);
+      placeTrack(0, true);
+    }
+
+    sliderTrack.addEventListener('pointerup', endSliderDrag);
+    sliderTrack.addEventListener('pointercancel', endSliderDrag);
+
+    $('slider-prev').addEventListener('click', () => slideTo(slideIndex - 1));
+    $('slider-next').addEventListener('click', () => slideTo(slideIndex + 1));
+
+    setSlide(0);
+    placeTrack(0, false);
+
+    // 갤러리 근처까지 내려왔을 때 큰 사진을 불러옵니다.
+    if ('IntersectionObserver' in window) {
+      const galleryObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          galleryObserver.disconnect();
+          galleryReady = true;
+          loadAround(slideIndex);
+          startThumbs();
+        }
+      }, { rootMargin: '800px 0px' });
+      galleryObserver.observe(sliderTrack);
+    } else {
+      galleryReady = true;
+      loadAround(slideIndex);
+      startThumbs();
+    }
+
+    // ───────── 사진 크게 보기 ─────────
+    // 손가락 두 개로 벌려 확대, 확대한 상태에서는 끌어서 이동,
+    // 두 번 톡톡 누르면 확대/원래대로, 원래 크기에서 옆으로 밀면 다음 사진, 아래로 내리면 닫기.
+    const viewer = $('viewer');
+    const track = $('viewer-track');
+    const countText = $('viewer-count');
+    const MAX_ZOOM = 3;
+
+    let current = 0;
+    let savedScrollY = 0;
+    let viewerInHistory = false;
+
+    // 뒤로가기로 사진을 닫을 때 페이지가 맨 위로 튀지 않게 합니다.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (history.state && history.state.viewer) history.replaceState(null, '');
+
+    const views = photos.map(photo => {
+      const slide = document.createElement('div');
+      slide.className = 'viewer-slide';
+
+      const img = document.createElement('img');
+      img.alt = photo.alt;
+      img.decoding = 'async';
+      img.draggable = false;
+
+      const error = document.createElement('p');
+      error.className = 'viewer-error';
+      error.textContent = '사진을 불러오지 못했어요.';
+
+      slide.append(img, error);
+      track.append(slide);
+      return { slide, img, s: 1, x: 0, y: 0 };
+    });
+
+    function loadSlide(index) {
+      const v = views[index];
+      if (!v || v.img.dataset.started) return;
+      v.img.dataset.started = '1';
+      loadWithFallback(v.img, photos[index].sources, () => {
+        v.slide.classList.add('is-error');
+      });
+    }
+
+    const viewW = () => viewer.clientWidth || window.innerWidth;
+    const viewH = () => viewer.clientHeight || window.innerHeight;
+
+    // 화면에 맞춰 보이는 사진 크기
+    function fitted(v) {
+      const w = v.img.naturalWidth;
+      const h = v.img.naturalHeight;
+      if (!w || !h) return { w: viewW(), h: viewH() };
+      const fit = Math.min(viewW() / w, viewH() / h);
+      return { w: w * fit, h: h * fit };
+    }
+
+    // 확대한 사진을 끌 수 있는 범위
+    function limits(v, scale) {
+      const size = fitted(v);
+      return {
+        x: Math.max(0, (size.w * scale - viewW()) / 2),
+        y: Math.max(0, (size.h * scale - viewH()) / 2)
+      };
+    }
+
+    function paint(v, animate) {
+      v.img.classList.toggle('is-animating', !!animate);
+      v.img.style.transform = `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.s})`;
+    }
+
+    // 범위를 벗어난 확대·이동을 제자리로 돌려놓습니다.
+    function settle(v, animate = true) {
+      v.s = Math.min(MAX_ZOOM, Math.max(1, v.s));
+      if (v.s < 1.01) {
+        v.s = 1; v.x = 0; v.y = 0;
+      } else {
+        const lim = limits(v, v.s);
+        v.x = Math.min(lim.x, Math.max(-lim.x, v.x));
+        v.y = Math.min(lim.y, Math.max(-lim.y, v.y));
+      }
+      paint(v, animate);
+    }
+
+    function resetZoom(v, animate) {
+      v.s = 1; v.x = 0; v.y = 0;
+      paint(v, animate);
+    }
+
+    // (px, py) 지점을 기준으로 확대합니다. 좌표는 화면 가운데가 0.
+    function zoomAt(v, scale, px, py, s0, x0, y0) {
+      v.s = scale;
+      v.x = px - (px - x0) * (scale / s0);
+      v.y = py - (py - y0) * (scale / s0);
+    }
+
+    // 범위 밖으로 끌면 고무줄처럼 덜 따라오게
+    function rubber(value, limit) {
+      if (Math.abs(value) <= limit) return value;
+      return Math.sign(value) * (limit + (Math.abs(value) - limit) * 0.35);
+    }
+
+    function moveTrack(offset, animate) {
+      track.classList.toggle('is-animating', !!animate);
+      track.style.transform = `translate3d(${-current * 100}%, 0, 0) translate3d(${offset}px, 0, 0)`;
+    }
+
+    function setCurrent(index) {
+      current = index;
+      countText.textContent = `${index + 1} / ${photos.length}`;
+      loadSlide(index);
+      loadSlide(index + 1);
+      loadSlide(index - 1);
+    }
+
+    function goTo(index) {
+      const target = (index + photos.length) % photos.length;
+      const jump = Math.abs(target - current) > 1;
+      resetZoom(views[current], false);
+      setCurrent(target);
+      moveTrack(0, !jump && !reduceMotion);
+    }
+
+    // ── 손가락 동작 ──
+    const pointers = new Map();
+    let gesture = null;
+    let lastTap = { time: 0, x: 0, y: 0 };
+
+    function point(e) {
+      const r = viewer.getBoundingClientRect();
+      return { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2 };
+    }
+
+    function pinchInfo() {
+      const [a, b] = [...pointers.values()];
+      return {
+        dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+        mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+      };
+    }
+
+    function startSingle(p, time) {
+      const v = views[current];
+      gesture = {
+        type: 'pending', sx: p.x, sy: p.y, x0: v.x, y0: v.y,
+        t: time, lastX: p.x, lastY: p.y, lastT: time, vx: 0, vy: 0
+      };
+    }
+
+    function cancelPull() {
+      viewer.classList.remove('is-pulling');
+      viewer.style.backgroundColor = '';
+    }
+
+    track.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      try { track.setPointerCapture(event.pointerId); } catch (error) {}
+      pointers.set(event.pointerId, point(event));
+      const v = views[current];
+
+      if (pointers.size === 2) {
+        // 두 번째 손가락이 닿으면 넘기기·닫기를 멈추고 확대로 바꿉니다.
+        if (gesture && gesture.type === 'swipe') moveTrack(0, true);
+        if (gesture && gesture.type === 'pull') { cancelPull(); resetZoom(v, false); }
+        const info = pinchInfo();
+        gesture = { type: 'pinch', dist: info.dist, mid: info.mid, s0: v.s, x0: v.x, y0: v.y };
+      } else if (pointers.size === 1) {
+        startSingle(pointers.get(event.pointerId), event.timeStamp);
+      }
+    });
+
+    track.addEventListener('pointermove', event => {
+      if (!pointers.has(event.pointerId) || !gesture) return;
+      const p = point(event);
+      pointers.set(event.pointerId, p);
+      const v = views[current];
+
+      if (gesture.type === 'pinch') {
+        if (pointers.size < 2) return;
+        const info = pinchInfo();
+        let scale = gesture.s0 * info.dist / gesture.dist;
+        if (scale < 1) scale = 1 - (1 - scale) * 0.4;
+        if (scale > MAX_ZOOM) scale = MAX_ZOOM + (scale - MAX_ZOOM) * 0.3;
+        zoomAt(v, scale, gesture.mid.x, gesture.mid.y, gesture.s0, gesture.x0, gesture.y0);
+        v.x += info.mid.x - gesture.mid.x;
+        v.y += info.mid.y - gesture.mid.y;
+        paint(v, false);
+        return;
+      }
+
+      const dx = p.x - gesture.sx;
+      const dy = p.y - gesture.sy;
+      const dt = event.timeStamp - gesture.lastT;
+      if (dt > 0) {
+        gesture.vx = (p.x - gesture.lastX) / dt;
+        gesture.vy = (p.y - gesture.lastY) / dt;
+      }
+      gesture.lastX = p.x;
+      gesture.lastY = p.y;
+      gesture.lastT = event.timeStamp;
+
+      if (gesture.type === 'pending') {
+        if (Math.hypot(dx, dy) < 8) return;
+        if (v.s > 1.01) gesture.type = 'pan';                       // 확대 중: 사진 이동만
+        else if (Math.abs(dx) > Math.abs(dy)) gesture.type = 'swipe'; // 원래 크기: 옆으로 넘기기
+        else if (dy > 0) { gesture.type = 'pull'; viewer.classList.add('is-pulling'); }
+        else gesture.type = 'none';
+      }
+
+      if (gesture.type === 'pan') {
+        const lim = limits(v, v.s);
+        v.x = rubber(gesture.x0 + dx, lim.x);
+        v.y = rubber(gesture.y0 + dy, lim.y);
+        paint(v, false);
+      } else if (gesture.type === 'swipe') {
+        const atEdge = (current === 0 && dx > 0) || (current === photos.length - 1 && dx < 0);
+        moveTrack(atEdge ? dx * 0.3 : dx, false);
+      } else if (gesture.type === 'pull') {
+        const d = Math.max(0, dy);
+        v.s = Math.max(0.82, 1 - d / 1600);
+        v.x = dx * 0.5;
+        v.y = d;
+        paint(v, false);
+        viewer.style.backgroundColor = `rgba(11, 17, 26, ${Math.max(0.2, 1 - d / 320)})`;
+      }
+    });
+
+    function endPointer(event) {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.delete(event.pointerId);
+      if (!gesture) return;
+      const v = views[current];
+
+      if (gesture.type === 'pinch') {
+        if (pointers.size === 1) {
+          // 손가락 하나가 남으면 이어서 끌어 옮길 수 있게
+          settle(v, true);
+          startSingle([...pointers.values()][0], event.timeStamp);
+          if (v.s > 1.01) gesture.type = 'pan';
+          else gesture.type = 'none';
+          return;
+        }
+        if (pointers.size === 0) { gesture = null; settle(v, true); }
+        return;
+      }
+
+      if (pointers.size > 0) return;
+      const g = gesture;
+      gesture = null;
+
+      if (g.type === 'pan') {
+        settle(v, true);
+      } else if (g.type === 'swipe') {
+        const dx = g.lastX - g.sx;
+        const W = viewW();
+        let target = current;
+        if ((dx < -W * 0.18 || g.vx < -0.45) && current < photos.length - 1) target = current + 1;
+        else if ((dx > W * 0.18 || g.vx > 0.45) && current > 0) target = current - 1;
+        if (target !== current) {
+          resetZoom(v, false);
+          setCurrent(target);
+        }
+        moveTrack(0, true);
+      } else if (g.type === 'pull') {
+        const dy = g.lastY - g.sy;
+        if (event.type === 'pointerup' && (dy > 110 || (dy > 40 && g.vy > 0.6))) {
+          closeViewer();
+        } else {
+          cancelPull();
+          resetZoom(v, true);
+        }
+      } else if (g.type === 'pending' && event.type === 'pointerup' && event.timeStamp - g.t < 300) {
+        handleTap(g, event.timeStamp);
+      }
+    }
+
+    // 두 번 톡톡: 확대 ↔ 원래대로
+    function handleTap(g, time) {
+      const v = views[current];
+      if (time - lastTap.time < 320 && Math.hypot(g.sx - lastTap.x, g.sy - lastTap.y) < 40) {
+        lastTap.time = 0;
+        if (v.s > 1.01) {
+          resetZoom(v, true);
+        } else {
+          zoomAt(v, 2.5, g.sx, g.sy, 1, 0, 0);
+          settle(v, true);
+        }
+      } else {
+        lastTap = { time, x: g.sx, y: g.sy };
+      }
+    }
+
+    track.addEventListener('pointerup', endPointer);
+    track.addEventListener('pointercancel', endPointer);
+    track.addEventListener('lostpointercapture', endPointer);
+
+    // 아이폰 사파리·카톡의 화면 확대를 크게 보기 화면에서만 막습니다.
+    ['gesturestart', 'gesturechange'].forEach(type => {
+      document.addEventListener(type, event => {
+        if (viewer.hasAttribute('open')) event.preventDefault();
+      }, { passive: false });
+    });
+    viewer.addEventListener('touchmove', event => event.preventDefault(), { passive: false });
+
+    // 컴퓨터: 트랙패드 핀치(ctrl + 휠)로 확대
+    viewer.addEventListener('wheel', event => {
+      event.preventDefault();
+      if (!event.ctrlKey) return;
+      const v = views[current];
+      const p = point(event);
+      const scale = Math.min(MAX_ZOOM, Math.max(1, v.s * Math.exp(-event.deltaY * 0.01)));
+      zoomAt(v, scale, p.x, p.y, v.s, v.x, v.y);
+      settle(v, false);
+    }, { passive: false });
+
+    // ── 열기·닫기 ──
+    function lockPage() {
+      savedScrollY = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+    }
+
+    function unlockPage() {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      window.scrollTo(0, savedScrollY);
+    }
+
+    function openViewer(index) {
+      // 뒤로가기를 누르면 카톡으로 나가지 않고 사진 화면만 닫히도록 기록을 하나 남깁니다.
+      try {
+        history.pushState({ viewer: true }, '');
+        viewerInHistory = true;
+      } catch (error) {
+        viewerInHistory = false;
+      }
+
+      lockPage();
+
+      if (typeof viewer.showModal === 'function') {
+        viewer.showModal();
+      } else {
+        viewer.setAttribute('open', '');
+      }
+
+      views.forEach(v => resetZoom(v, false));
+      setCurrent(index);
+      moveTrack(0, false);
+      requestAnimationFrame(() => moveTrack(0, false));
+    }
+
+    function hideViewer() {
+      if (!viewer.hasAttribute('open')) return;
+      if (typeof viewer.close === 'function') {
+        viewer.close();
+      } else {
+        viewer.removeAttribute('open');
+        afterClose();
+      }
+    }
+
+    // × 버튼: 남겨 둔 기록을 지우면서 닫습니다.
+    function closeViewer() {
+      if (viewerInHistory) {
+        history.back();
+      } else {
+        hideViewer();
+      }
+    }
+
+    // 크게 보다가 닫으면, 갤러리도 마지막으로 본 사진에 맞춰 둡니다.
+    function afterClose() {
+      pointers.clear();
+      gesture = null;
+      cancelPull();
+      resetZoom(views[current], false);
+      unlockPage();
+      setSlide(current);
+      placeTrack(0, false);
+      slides[current].focus({ preventScroll: true });
+    }
+
+    // 뒤로가기(버튼, 스와이프)
+    window.addEventListener('popstate', () => {
+      viewerInHistory = false;
+      hideViewer();
+    });
+
+    // ESC 키, 안드로이드 뒤로가기 등으로 창이 먼저 닫힌 경우 기록도 정리합니다.
+    viewer.addEventListener('close', () => {
+      afterClose();
+      if (viewerInHistory) {
+        viewerInHistory = false;
+        history.back();
+      }
+    });
+
+    $('viewer-close').addEventListener('click', closeViewer);
+    $('viewer-prev').addEventListener('click', () => goTo(current - 1));
+    $('viewer-next').addEventListener('click', () => goTo(current + 1));
+
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(current + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (viewer.hasAttribute('open')) {
+        moveTrack(0, false);
+        settle(views[current], false);
+      }
+    });
+})();
+</script>
+
+<script>
+{
+  const WEDDING = new Date('2027-02-27T13:00:00+09:00');
+
+  // 달력 (2027년 2월)
+  const grid = document.getElementById('grid');
+  const y = 2027, m = 1, day = 27;
+  const first = new Date(y, m, 1).getDay();
+  const last = new Date(y, m + 1, 0).getDate();
+  let html = ['일','월','화','수','목','금','토'].map((d, i) => `<i${i === 0 ? ' class="sun"' : ''}>${d}</i>`).join('');
+  html += '<span></span>'.repeat(first);
+  for (let d = 1; d <= last; d++) {
+    const dow = (first + d - 1) % 7;
+    const cls = d === day ? 'on' : dow === 0 ? 'sun' : '';
+    html += `<span class="${cls}"><em>${d}</em></span>`;
+  }
+  grid.innerHTML = html;
+
+  // D-day (한국 날짜 기준)
+  const el = id => document.getElementById(id);
+  const kstDay = t => Math.floor((t + 9 * 36e5) / 864e5);
+  const left = kstDay(WEDDING.getTime()) - kstDay(Date.now());
+  el('dday').innerHTML = left > 0 ? `결혼식까지 <b>${left}</b>일 남았습니다`
+    : left === 0 ? '오늘, 준수와 대연이 결혼합니다'
+    : `준수와 대연이 부부가 된 지 <b>${-left}</b>일째`;
+
+  // 복사
+  const toast = el('toast'); let tt;
+  const show = msg => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); };
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); return ok;
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const text = b.dataset.copy === 'url' ? location.href.split('#')[0] : b.dataset.copy;
+    const msg = b.dataset.copy === 'url' ? '링크가 복사되었습니다' : '복사되었습니다';
+    try { await navigator.clipboard.writeText(text); show(msg); }
+    catch (err) { show(fallbackCopy(text) ? msg : text); }
+  });
+
+  // 스크롤 등장
+  const items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(n => io.observe(n));
+  } else items.forEach(n => n.classList.add('in'));
+}
+</script>
+</body>
+</html>
