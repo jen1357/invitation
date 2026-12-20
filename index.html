@@ -1,14 +1,10 @@
-Code
-
-Blame
-1306 lines (1151 loc) · 51.3 KB
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김준수 · 김대연 결혼합니다</title>
-<meta name="claude:search" content="A mobile wedding invitation page. It opens on a framed night photo of the couple by the Han River, centred on a dark page with their names above and the date below, then shows the greeting, a calendar with a days-left line, a swipeable photo album with a full-screen viewer, directions with an embedded map, shuttle times and map-app links, and gift account details with copy buttons. Monochrome, editorial, chic style.">
+<meta name="claude:search" content="A mobile wedding invitation page. It opens on a framed night photo of the couple by the Han River, centred on a dark page with their names above and the date below, then shows the greeting, a calendar with a days-left line, a swipeable photo album with a full-screen viewer, directions with an embedded Naver map, shuttle times and map-app links, and gift account details with copy buttons. Monochrome, editorial, chic style.">
 <meta name="description" content="2027년 2월 27일 토요일 오후 1시, 연세대학교 동문회관">
 <meta property="og:type" content="website">
 <meta property="og:title" content="김준수 · 김대연 결혼합니다">
@@ -68,7 +64,7 @@ img{display:block;max-width:100%}
     <!-- cover.jpg는 images 폴더나 index.html과 같은 폴더, 어느 쪽에 올려도 됩니다 -->
     <img src="images/cover.jpg" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='cover.jpg'}" alt="한강 야경 앞에서 마주 보고 선 두 사람" width="1200" height="1600" fetchpriority="high">
   </figure>
-  <time class="date" datetime="2027-02-27T13:00+09:00">2027. 02. 27</time>
+  <time class="date" datetime="2027-02-27T13:00+09:00">2027. 2. 27</time>
   <p class="meta">토요일 오후 1시<br>연세대학교 동문회관</p>
 </header>
 
@@ -452,7 +448,13 @@ img{display:block;max-width:100%}
 .chip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 12.5px/1 var(--sans);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:32px}
 .chip:active{background:rgba(0,0,0,.05)}
 .map{position:relative;aspect-ratio:4/3;border:1px solid var(--line);border-bottom:0;background:#e9e8e4;overflow:hidden}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.85) contrast(1.02)}
+.map-canvas{position:absolute;inset:0}
+.map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--mute);text-decoration:none;font:500 13.5px/1.6 var(--sans)}
+.map-fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.map-fallback svg{width:26px;height:26px;color:var(--rose)}
+.map-empty{display:flex;flex-direction:column;align-items:center;gap:10px}
+.map-pin{position:relative;width:22px;height:22px;border:3px solid #fff;border-radius:50%;background:var(--rose);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.map-pin span{position:absolute;top:26px;left:50%;transform:translateX(-50%);padding:5px 9px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);font:600 12px/1.2 var(--sans);color:var(--ink);white-space:nowrap;letter-spacing:0}
 .maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink)}
 .maps a{display:grid;place-items:center;min-height:50px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.02em}
 .maps a+a{border-left:1px solid var(--line)}
@@ -470,9 +472,15 @@ img{display:block;max-width:100%}
   <h2 class="eyebrow rv">오시는 길</h2>
   <p class="venue rv">연세대학교 동문회관</p>
   <div class="addr rv"><span id="addr">서울특별시 서대문구 연세로 50 · 3층</span><button class="chip" data-copy="서울특별시 서대문구 연세로 50 연세대학교 동문회관">주소 복사</button></div>
-  <div class="map rv">
-    <iframe title="연세대학교 동문회관 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://maps.google.com/maps?q=%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8F%99%EB%AC%B8%ED%9A%8C%EA%B4%80&hl=ko&z=16&output=embed"></iframe>
+  <div class="map rv" id="map">
+    <div class="map-canvas" id="naver-map" role="img" aria-label="연세대학교 동문회관 위치 지도"></div>
+    <a class="map-fallback" id="map-fallback" href="https://map.naver.com/p/search/%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8F%99%EB%AC%B8%ED%9A%8C%EA%B4%80" target="_blank" rel="noopener" hidden>
+      <img id="map-shot" alt="연세대학교 동문회관 위치 지도" hidden>
+      <span class="map-empty" id="map-empty" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+        네이버 지도에서 위치 보기
+      </span>
+    </a>
   </div>
   <div class="maps rv">
     <a href="https://map.naver.com/p/search/%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8F%99%EB%AC%B8%ED%9A%8C%EA%B4%80" target="_blank" rel="noopener">네이버 지도</a>
@@ -1305,6 +1313,84 @@ img{display:block;max-width:100%}
     items.forEach(n => io.observe(n));
   } else items.forEach(n => n.classList.add('in'));
 }
+</script>
+<script>
+(() => {
+  // ───────── 네이버 지도 ─────────
+  // 네이버 클라우드 플랫폼에서 발급받은 Maps 인증키(Client ID)를 따옴표 안에 넣어 주세요.
+  // 비워 두면 map.jpg(지도 캡처 사진)를 보여 주고, 그것도 없으면 '네이버 지도에서 위치 보기' 버튼을 보여 줍니다.
+  const NAVER_MAP_KEY = '';
+  const VENUE = { name: '연세대학교 동문회관', lat: 37.562805, lng: 126.942454 };
+
+  const $ = id => document.getElementById(id);
+  const mapBox = $('map');
+  const mapCanvas = $('naver-map');
+  let fallbackShown = false;
+
+  function showFallback() {
+    if (fallbackShown) return;
+    fallbackShown = true;
+    mapCanvas.hidden = true;
+    $('map-fallback').hidden = false;
+
+    // map.jpg를 같은 폴더 → images 폴더 순서로 찾아봅니다.
+    const shot = $('map-shot');
+    const files = ['map.jpg', 'images/map.jpg', 'map.png', 'images/map.png'];
+    let next = 0;
+    shot.onload = () => { shot.hidden = false; };
+    shot.onerror = () => {
+      if (next < files.length) shot.src = files[next++];
+      else { shot.hidden = true; $('map-empty').hidden = false; }
+    };
+    shot.onerror();
+  }
+
+  window.navermap_authFailure = showFallback;   // 인증키가 틀렸거나 사이트 주소가 등록되지 않은 경우
+
+  window.initNaverMap = function () {
+    const position = new naver.maps.LatLng(VENUE.lat, VENUE.lng);
+    const map = new naver.maps.Map(mapCanvas, {
+      center: position,
+      zoom: 16,
+      draggable: false,          // 지도에 손가락이 닿아도 페이지 스크롤이 막히지 않게
+      scrollWheel: false,
+      keyboardShortcuts: false,
+      zoomControl: true,
+      zoomControlOptions: {
+        style: naver.maps.ZoomControlStyle.SMALL,
+        position: naver.maps.Position.TOP_RIGHT
+      }
+    });
+    new naver.maps.Marker({
+      position,
+      map,
+      icon: {
+        content: `<div class="map-pin"><span>${VENUE.name}</span></div>`,
+        anchor: new naver.maps.Point(11, 11)
+      }
+    });
+  };
+
+  function loadNaverMap() {
+    const script = document.createElement('script');
+    script.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(NAVER_MAP_KEY)}&callback=initNaverMap`;
+    script.async = true;
+    script.onerror = showFallback;
+    document.head.append(script);
+  }
+
+  if (!NAVER_MAP_KEY) {
+    showFallback();
+  } else if ('IntersectionObserver' in window) {
+    // 지도 근처까지 내려왔을 때 불러와서 첫 화면을 빠르게 띄웁니다.
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { io.disconnect(); loadNaverMap(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(mapBox);
+  } else {
+    loadNaverMap();
+  }
+})();
 </script>
 </body>
 </html>
